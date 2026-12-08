@@ -358,11 +358,20 @@ export const releases: Release[] = [
   },
 ];
 
+export type AlbumTrack = {
+  title: string;
+  credit?: string | undefined;
+  /** Set once the recording is uploaded; the row stays marked “Soon” until then. */
+  audioUrl?: string | undefined;
+};
+
 export const featuredAlbum = {
   title: "Mob Manuscript",
   kind: "Album" as const,
   image: coverMobManuscript.url,
   note: "The new full-length from Klondike Kat. Tracklist and audio drop here soon.",
+  /** One entry per song, in order. A row gets its own preview as soon as audioUrl is set. */
+  tracks: [] as AlbumTrack[],
 };
 
 export const singles = [

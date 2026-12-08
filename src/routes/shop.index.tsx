@@ -18,6 +18,8 @@ export const Route = createFileRoute("/shop/")({
         property: "og:description",
         content: "Official Klondike Kat store: singles, albums, merch, tickets and beat packs.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ShopPage,

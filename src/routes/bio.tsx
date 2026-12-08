@@ -17,6 +17,7 @@ export const Route = createFileRoute("/bio")({
           "Thirty years of Houston underground rap: S.P.C., Killa Klan, Wreckless Klan, DJ Screw and a catalog of classics.",
       },
       { property: "og:type", content: "profile" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: BioPage,

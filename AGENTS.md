@@ -8,3 +8,4 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+Music feature sections reuse catalog tracks and the shared player so their previews stay synchronized with the listening station and dock.

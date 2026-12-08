@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useAnimationFrame, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { useId, useRef, useState } from "react";
-import { newSingles, type NewSingle } from "@/lib/site-data";
+import { featuredAlbum, newSingles, type NewSingle } from "@/lib/site-data";
 import { usePlayer, type Track } from "@/lib/player";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "@/lib/format";
@@ -12,6 +12,14 @@ export const singleTracks: Track[] = newSingles.map((s: NewSingle) => ({
   image: s.image,
   audioUrl: s.audioUrl,
   credit: s.credit,
+}));
+
+/** The featured album’s songs, in order, each on the album cover. A row plays once its audio is set. */
+export const albumTracks: Track[] = featuredAlbum.tracks.map((t) => ({
+  title: t.title,
+  image: featuredAlbum.image,
+  audioUrl: t.audioUrl,
+  credit: t.credit,
 }));
 
 /** A printed CD: the art on a disc with the hub and a sheen. Spins while its track plays. */
@@ -163,6 +171,78 @@ export function ListeningStation({ tracks = singleTracks, id }: { tracks?: Track
         </ol>
       </div>
     </section>
+  );
+}
+
+/**
+ * An album’s songs, numbered in order. Every row plays its own 60-second preview
+ * through the shared player; a row without audio yet stays marked “Soon”.
+ */
+export function AlbumTrackList({
+  tracks,
+  album,
+  tone = "booth",
+}: {
+  tracks: Track[];
+  album: string;
+  tone?: "booth" | "gold";
+}) {
+  const player = usePlayer();
+  const playable = tracks.filter((t) => t.audioUrl);
+  const t =
+    tone === "gold"
+      ? { rule: "border-ink/25", title: "text-ink", muted: "text-ink-3", hover: "hover:text-red", on: "text-red" }
+      : { rule: "border-on-booth/15", title: "text-on-booth", muted: "text-on-booth-2", hover: "hover:text-gold", on: "text-gold" };
+
+  return (
+    <ol className={cn("border-t-2", t.rule)} aria-label={`${album} tracklist`}>
+      {tracks.map((track, i) => {
+        const isOn = player.isActive(track);
+        const isPlaying = isOn && player.playing;
+        return (
+          <li key={track.title} className={cn("border-b-2", t.rule)}>
+            <button
+              type="button"
+              disabled={!track.audioUrl}
+              onClick={() => player.toggle(track, playable)}
+              aria-pressed={isOn && player.playing}
+              aria-label={
+                track.audioUrl
+                  ? `${isPlaying ? "Pause" : "Play"} ${track.title}${track.credit ? `, ${track.credit}` : ""}`
+                  : `${track.title}, audio coming soon`
+              }
+              className={cn(
+                "group grid w-full grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-4 py-3.5 text-left transition-colors duration-300",
+                track.audioUrl ? t.hover : "cursor-not-allowed",
+                isOn && t.on,
+              )}
+            >
+              <span className={cn("tabular text-sm", t.muted)}>{String(i + 1).padStart(2, "0")}</span>
+              <span className="min-w-0">
+                <span className={cn("display block truncate text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[0.95]", isOn ? t.on : t.title)}>
+                  {track.title}
+                </span>
+                {track.credit && <span className={cn("mt-1 block truncate text-xs", t.muted)}>{track.credit}</span>}
+              </span>
+              <span className={cn("display-wide flex items-center gap-2 text-xs", t.muted)}>
+                {isOn ? (
+                  <span className="flex items-center gap-2">
+                    <Eq paused={!isPlaying} />
+                    <span className="max-sm:sr-only">{isPlaying ? "Now playing" : "Paused"}</span>
+                  </span>
+                ) : track.audioUrl ? (
+                  <span className="flex items-center gap-2 group-hover:opacity-80">
+                    <PlayGlyph playing={false} className="size-4" /> 0:60
+                  </span>
+                ) : (
+                  <span>Soon</span>
+                )}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
