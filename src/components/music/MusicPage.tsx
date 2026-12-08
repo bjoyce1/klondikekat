@@ -9,6 +9,7 @@ import { Arrow, ExternalArrow, PlayGlyph, Sticker, container, enter, reveal, use
 import { CrateDig, ListeningStation, singleTracks } from "@/components/kk/music";
 import { crateItems } from "@/components/home/Home";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const covers = [
   featuredAlbum.image,
@@ -20,6 +21,7 @@ export function MusicPage() {
   return (
     <>
       <CoverWall />
+      <ReturnSingle />
       <Endcap />
       <ListeningStation id="listen" />
       <div id="bins">
@@ -77,6 +79,45 @@ function CoverWall() {
               Dig the bins <Arrow className="rotate-90" />
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ReturnSingle() {
+  const player = usePlayer();
+  const track = singleTracks.find((single) => single.title === "THE RETURN");
+  if (!track?.audioUrl) return null;
+  const active = player.isActive(track);
+  const playing = active && (player.playing || player.pending);
+
+  return (
+    <section aria-labelledby="return-title" className="booth border-t-2 border-red">
+      <div className={cn(container, "grid items-center gap-8 py-16 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-12 md:py-20")}>
+        <span className="jewel-case mx-auto w-full max-w-80">
+          <img src={track.image} alt="THE RETURN single artwork" loading="lazy" />
+        </span>
+        <div className="min-w-0">
+          <p className="display-wide text-xs text-gold">Klondike Kat · Single</p>
+          <h2 id="return-title" className="mt-3 text-6xl text-on-booth sm:text-7xl">THE RETURN</h2>
+          <ol aria-label="THE RETURN tracklist" className="mt-6 border-y border-on-booth/15">
+            <li className="flex items-center gap-4 py-5">
+              <span className="tabular text-sm text-on-booth-2">01</span>
+              <span className="display min-w-0 flex-1 text-3xl text-on-booth">{track.title}</span>
+              <span className="tabular text-sm text-on-booth-2">2:13</span>
+            </li>
+          </ol>
+          <Button
+            variant="ghost"
+            onClick={() => player.toggle(track, singleTracks)}
+            aria-label={playing ? "Pause THE RETURN preview" : "Play THE RETURN preview"}
+            className="btn btn-red mt-6 min-h-14 h-auto whitespace-normal rounded-none px-6 text-base"
+          >
+            <PlayGlyph playing={playing} />
+            {playing ? "Pause preview" : "Play 60-second preview"}
+          </Button>
+          {active && player.error && <p role="alert" className="mt-3 text-sm text-on-booth-2">The recording could not load. Please try playing it again.</p>}
         </div>
       </div>
     </section>

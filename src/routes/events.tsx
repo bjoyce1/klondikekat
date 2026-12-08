@@ -15,6 +15,8 @@ export const Route = createFileRoute("/events")({
         property: "og:description",
         content: "Catch the Lyrical Lion live. Tickets and festival passes available now.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: EventsPage,

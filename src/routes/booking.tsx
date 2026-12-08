@@ -15,6 +15,8 @@ export const Route = createFileRoute("/booking")({
         property: "og:description",
         content: "Custom beats, mixing and mastering, collaboration sessions and live bookings.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: BookingPage,
