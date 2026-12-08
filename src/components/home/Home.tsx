@@ -219,7 +219,7 @@ function LinerNotes() {
 }
 
 function MerchWall() {
-  const merch = products.filter((p) => p.category === "Merch");
+  const merch = products.filter((p) => p.category === "Merch").slice(0, 6);
   return (
     <section aria-labelledby="merch-title" className="pegboard relative overflow-hidden py-20 md:py-28">
       <div className={container}>
@@ -244,9 +244,13 @@ function MerchWall() {
                   <img src={p.image} alt="" loading="lazy" className="aspect-square w-full object-cover" />
                   <span className="mt-4 flex items-end justify-between gap-4">
                     <span className="display text-[2rem] leading-[0.9] text-ink">{p.title}</span>
-                    <span className="sticker tabular shrink-0 rotate-[-4deg] bg-red px-2.5 pt-1.5 pb-1 text-2xl text-white">
-                      {formatPrice(p.price)}
-                    </span>
+                    {p.comingSoon ? (
+                      <span className="sticker shrink-0 rotate-[-4deg] bg-gold px-2.5 pt-1.5 pb-1 text-lg text-ink">Coming soon</span>
+                    ) : (
+                      <span className="sticker tabular shrink-0 rotate-[-4deg] bg-red px-2.5 pt-1.5 pb-1 text-2xl text-white">
+                        {formatPrice(p.price)}
+                      </span>
+                    )}
                   </span>
                   {p.options && <span className="mt-2 block text-sm text-ink-3">Sizes {p.options.values.join(" · ")}</span>}
                 </span>

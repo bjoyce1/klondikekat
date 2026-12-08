@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import { formatPrice } from "@/lib/format";
+import { priceLabel } from "@/lib/shop-catalog";
 import { DiamondDrePage, ProductPage as ProductDetail, ShopNotFound } from "@/components/shop/ProductPage";
 import { diamondDre, productAliases, products } from "@/lib/site-data";
 
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/shop/$handle")({
         ],
       };
     const { product } = loaderData;
-    const title = `${product.title} — ${formatPrice(product.price)} | Klondike Kat`;
+    const title = `${product.title} — ${priceLabel(product)} | Klondike Kat`;
     return {
       meta: [
         { title },

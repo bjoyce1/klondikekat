@@ -1,4 +1,5 @@
 import { diamondDre, productCategories, products, releases, type Product } from "./site-data";
+import { formatPrice } from "./format";
 
 export type ShopCategory = (typeof productCategories)[number];
 export type CollectionCategory = Exclude<ShopCategory, "All">;
@@ -17,7 +18,7 @@ export const collectionCopy: Record<
   Merch: {
     label: "THE WARDROBE",
     title: "WEAR THE NAME.",
-    note: "The signature hoodie, classic tee, and limited edition caps. Official Klondike Kat goods.",
+    note: "The signature hoodie, the Mob Manuscript tees and towels, and limited edition caps. Official Klondike Kat goods.",
   },
   Tickets: {
     label: "THE LIVE COUNTER",
@@ -41,6 +42,9 @@ export const featuredProduct =
   products.find((product) => product.handle === "signature-hoodie") ?? products[0];
 export const heroRecord = products.find((product) => product.handle === "the-lyrical-lion-cd");
 export const isDiamondDre = (product: Product) => product.handle === diamondDre.handle;
+/** The price as shown, or "Coming soon" for items not in the store yet. */
+export const priceLabel = (product: Product) =>
+  product.comingSoon ? "Coming soon" : formatPrice(product.price);
 export const isOnSale = (price: number, compareAt?: number) =>
   compareAt !== undefined && compareAt > price;
 export function productContext(product: Product) {

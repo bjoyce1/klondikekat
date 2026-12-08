@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { products, site, type Product } from "@/lib/site-data";
-import { collectionProducts, collections, isOnSale, productContext, type ShopCategory } from "@/lib/shop-catalog";
+import { collectionProducts, collections, isOnSale, priceLabel, productContext, type ShopCategory } from "@/lib/shop-catalog";
 import { formatPrice } from "@/lib/format";
 import { Arrow, ExternalArrow, container, enter, reveal } from "@/components/kk/primitives";
 import { cn } from "@/lib/utils";
@@ -61,8 +61,10 @@ export function ShopPage({
   const [sort, setSort] = useState<Sort>("featured");
   const items = useMemo(() => {
     const list = [...collectionProducts(category)];
-    if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
-    if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+    // Items without a price yet go last in either direction.
+    const soon = (p: Product) => (p.comingSoon ? 1 : 0);
+    if (sort === "price-asc") list.sort((a, b) => soon(a) - soon(b) || a.price - b.price);
+    if (sort === "price-desc") list.sort((a, b) => soon(a) - soon(b) || b.price - a.price);
     return list;
   }, [category, sort]);
   const showFeatures = category === "All" && sort === "featured";
@@ -156,9 +158,11 @@ function featuredOrder(list: Product[]) {
   const hoodie = list.find((p) => p.handle === "signature-hoodie");
   const dre = list.find((p) => p.handle === "diamond-dre");
   const rest = list.filter((p) => !FEATURED.has(p.handle));
-  const merch = rest.filter((p) => p.category === "Merch");
+  const merch = rest.filter((p) => p.category === "Merch" && !p.comingSoon);
+  const soon = rest.filter((p) => p.comingSoon);
   const other = rest.filter((p) => p.category !== "Merch");
-  return [hoodie, ...merch, ...other.slice(0, 4), dre, ...other.slice(4)].filter(Boolean) as Product[];
+  // Buyable goods hold the curated layout; pieces not in the store yet close it out in full rows.
+  return [hoodie, ...merch, ...other.slice(0, 4), dre, ...other.slice(4), ...soon].filter(Boolean) as Product[];
 }
 
 /* ------------------------------------------------------------------- hero */
@@ -251,7 +255,7 @@ function ShopHero({ onPick }: { onPick: (c: ShopCategory) => void }) {
                 <span className="display block text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[0.9] text-ink">{shortTitle(lead)}</span>
               </span>
               <span className="flex shrink-0 items-center gap-3">
-                <span className="display tabular text-[1.75rem] leading-none text-ink">{formatPrice(lead.price)}</span>
+                <span className="display tabular text-[1.75rem] leading-none text-ink">{priceLabel(lead)}</span>
                 <span className="grid size-11 place-items-center bg-ink text-gold transition-transform duration-300 group-hover:translate-x-1">
                   <Arrow />
                 </span>
@@ -312,6 +316,9 @@ export function ProductCard({ product: p, big = false, priority = false }: { pro
         <span className={cn("display leading-[0.92] text-ink", big ? "text-[clamp(1.75rem,3vw,3rem)]" : "text-[clamp(1.25rem,1.9vw,1.75rem)]")}>
           {shortTitle(p)}
         </span>
+        {p.comingSoon ? (
+          <span className="display-wide mt-0.5 bg-ink px-2 py-1 text-[0.6875rem] whitespace-nowrap text-gold">Coming soon</span>
+        ) : (
         <span className="text-right">
           <span
             className={cn(
@@ -325,6 +332,7 @@ export function ProductCard({ product: p, big = false, priority = false }: { pro
           </span>
           {sale && p.compareAt && <span className="tabular block text-xs text-ink-3 line-through">{formatPrice(p.compareAt)}</span>}
         </span>
+        )}
         <span className="display-wide col-span-2 text-[0.6875rem] text-ink-3">{cardMeta(p)}</span>
       </span>
     </Link>

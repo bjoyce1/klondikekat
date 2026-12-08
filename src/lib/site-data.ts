@@ -72,9 +72,12 @@ export type Product = {
   blurb: string;
   externalUrl: string;
   options?: { name: string; values: string[] };
+  /** Shown on the wall but not in the klondikekat.com store yet: no price, reserve by email. */
+  comingSoon?: boolean;
 };
 
 const P = "https://www.klondikekat.com/product-page";
+const reserveUrl = (title: string) => `mailto:${site.bookingEmail}?subject=${encodeURIComponent(`Reserve: ${title}`)}`;
 
 export type BundleTrack = {
   title: string;
@@ -189,6 +192,86 @@ export const products: Product[] = [
     category: "Merch",
     blurb: "Limited run caps. Once they're gone, they're gone.",
     externalUrl: `${P}/limited-edition-cap`,
+  },
+  {
+    handle: "weight-of-the-crown-tee",
+    title: "Weight Of The Crown Tee",
+    price: 0,
+    comingSoon: true,
+    image: "/merch/weight-of-the-crown-tee.webp",
+    category: "Merch",
+    blurb: "Black tee with a gold crown over “Weight of the Crown — still standing.”",
+    externalUrl: reserveUrl("Weight Of The Crown Tee"),
+  },
+  {
+    handle: "fast-talk-tee",
+    title: "Fast Talk Tee",
+    price: 0,
+    comingSoon: true,
+    image: "/merch/fast-talk-tee.webp",
+    category: "Merch",
+    blurb: "Two-sided black tee: “Fast talk builds hype” on one side, “slow grind builds thrones” and a gold throne on the other.",
+    externalUrl: reserveUrl("Fast Talk Tee"),
+  },
+  {
+    handle: "keep-the-manuscript-close-tee",
+    title: "Keep The Manuscript Close Tee",
+    price: 0,
+    comingSoon: true,
+    image: "/merch/keep-the-manuscript-close-tee.webp",
+    category: "Merch",
+    blurb: "Two-sided black tee: “Keep the manuscript close — wisdom is the only exit,” with the gold lion crest on the other side.",
+    externalUrl: reserveUrl("Keep The Manuscript Close Tee"),
+  },
+  {
+    handle: "king-of-the-jungle-tee",
+    title: "King Of The Jungle Tee",
+    price: 0,
+    comingSoon: true,
+    image: "/merch/king-of-the-jungle-tee.webp",
+    category: "Merch",
+    blurb: "Black tee with a crowned lion in gold.",
+    externalUrl: reserveUrl("King Of The Jungle Tee"),
+  },
+  {
+    handle: "incredible-lou-s10-tee",
+    title: "Incredible Lou S-10 Tee",
+    price: 0,
+    comingSoon: true,
+    image: "/merch/incredible-lou-s10-tee.webp",
+    category: "Merch",
+    blurb: "Incredible Lou’s S-10 under the Klondike Kat panther.",
+    externalUrl: reserveUrl("Incredible Lou S-10 Tee"),
+  },
+  {
+    handle: "incredible-lou-legendary-tee",
+    title: "Incredible Lou Legendary Tee",
+    price: 0,
+    comingSoon: true,
+    image: "/merch/incredible-lou-legendary-tee.webp",
+    category: "Merch",
+    blurb: "In memory of Incredible Lou. His portrait over a classic car, “Legendary” in gold script.",
+    externalUrl: reserveUrl("Incredible Lou Legendary Tee"),
+  },
+  {
+    handle: "south-park-holdin-tee",
+    title: "South Park Holdin’ Tee",
+    price: 0,
+    comingSoon: true,
+    image: "/merch/south-park-holdin-tee.webp",
+    category: "Merch",
+    blurb: "South Park, Houston, Texas: the lion-crest gate with a candy-gold Cadillac out front.",
+    externalUrl: reserveUrl("South Park Holdin’ Tee"),
+  },
+  {
+    handle: "mob-manuscript-towels",
+    title: "Mob Manuscript Towels",
+    price: 0,
+    comingSoon: true,
+    image: "/merch/mob-manuscript-towels.webp",
+    category: "Merch",
+    blurb: "Black towels stitched with the gold Mob Manuscript crest.",
+    externalUrl: reserveUrl("Mob Manuscript Towels"),
   },
   {
     handle: "concert-ticket",

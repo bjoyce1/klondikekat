@@ -63,7 +63,7 @@ function Details({ product }: { product: Product }) {
   const rows: [string, string][] = [
     ["Type", TYPE[product.category]],
     ["Details", product.options ? `Sizes ${product.options.values.join(", ")}` : productContext(product).toLowerCase().split(" / ").join(" · ")],
-    ["Checkout", "on klondikekat.com, in a new tab"],
+    ["Checkout", product.comingSoon ? "not in the store yet; reserve by email" : "on klondikekat.com, in a new tab"],
   ];
   return (
     <dl className="mt-10 border-t-2 border-ink">
@@ -108,11 +108,17 @@ export function ProductPage({ product }: { product: Product }) {
           <div className="order-2">
             <Crumbs title={product.title} category={product.category} />
             <h1 className="mt-6 text-[clamp(3.5rem,7vw,6.5rem)]">{shortTitle(product)}</h1>
+            {product.comingSoon ? (
+              <p className="mt-5">
+                <span className="display-wide bg-ink px-3 py-1.5 text-sm text-gold">Coming soon</span>
+              </p>
+            ) : (
             <p className="mt-5 flex items-baseline gap-3">
               <span className={cn("display tabular text-[2.75rem] leading-none", sale ? "text-red" : "text-ink")}>{formatPrice(product.price)}</span>
               {sale && product.compareAt && <span className="tabular text-lg text-ink-3 line-through">{formatPrice(product.compareAt)}</span>}
               {sale && <span className="display-wide bg-red px-2.5 py-1 text-[0.6875rem] text-white">Sale</span>}
             </p>
+            )}
             <p className="mt-6 max-w-[52ch] text-lg text-ink-2">{product.blurb}</p>
             {product.options && (
               <fieldset className="mt-8">
@@ -136,10 +142,21 @@ export function ProductPage({ product }: { product: Product }) {
                 <p className="mt-3 text-sm text-ink-3">Your pick here is a reminder; you choose the final size at checkout.</p>
               </fieldset>
             )}
-            <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-8 min-h-15 w-full justify-between px-6 text-base">
-              Buy{size ? ` · size ${size}` : ""} on the official store <ExternalArrow />
-            </a>
-            <CheckoutNote sizes={Boolean(product.options)} />
+            {product.comingSoon ? (
+              <>
+                <a href={product.externalUrl} className="btn btn-ink mt-8 min-h-15 w-full justify-between px-6 text-base">
+                  Reserve one by email <Arrow />
+                </a>
+                <p className="mt-4 text-sm text-ink-3">Not in the official store yet. This opens your mail app with the item in the subject line.</p>
+              </>
+            ) : (
+              <>
+                <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-8 min-h-15 w-full justify-between px-6 text-base">
+                  Buy{size ? ` · size ${size}` : ""} on the official store <ExternalArrow />
+                </a>
+                <CheckoutNote sizes={Boolean(product.options)} />
+              </>
+            )}
             <Details product={product} />
           </div>
           <div className="order-1">
