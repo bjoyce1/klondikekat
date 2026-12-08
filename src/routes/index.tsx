@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { HomeExperience } from "@/components/home/HomeExperience";
+import { Home } from "@/components/home/Home";
 import { site } from "@/lib/site-data";
-import podcastCss from "@/styles/podcast.css?url";
-import homeCss from "@/styles/home.css?url";
 
 const PAGE_URL = "https://klondikekat.lovable.app/";
 
@@ -27,9 +25,6 @@ export const Route = createFileRoute("/")({
     ],
     links: [
       { rel: "canonical", href: PAGE_URL },
-      { rel: "stylesheet", href: "/fonts/podcast/fonts.css" },
-      { rel: "stylesheet", href: podcastCss },
-      { rel: "stylesheet", href: homeCss },
     ],
     scripts: [
       {
@@ -51,5 +46,5 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: HomeExperience,
+  component: Home,
 });

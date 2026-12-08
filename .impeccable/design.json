@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T00:00:00Z",
+  "title": "Design System: Klondike Kat",
+  "extensions": {
+    "colorMeta": {
+      "gold": { "role": "primary", "displayName": "Signage Gold", "canonical": "#f2b705", "tonalRamp": ["#2e2300", "#4f3c00", "#8a6500", "#b88900", "#f2b705", "#ffc61a", "#ffdc73", "#fff1c7"] },
+      "gold-bright": { "role": "primary", "displayName": "Lit Gold", "canonical": "#ffc61a", "tonalRamp": ["#2e2300", "#4f3c00", "#8a6500", "#b88900", "#f2b705", "#ffc61a", "#ffdc73", "#fff1c7"] },
+      "red": { "role": "secondary", "displayName": "Price-Gun Red", "canonical": "#d7261e", "tonalRamp": ["#2b0705", "#520e0a", "#a8170f", "#d7261e", "#ff4a3d", "#ff7c72", "#ffb3ad", "#ffe3e0"] },
+      "red-deep": { "role": "secondary", "displayName": "Oxide Red", "canonical": "#a8170f", "tonalRamp": ["#2b0705", "#520e0a", "#a8170f", "#d7261e", "#ff4a3d", "#ff7c72", "#ffb3ad", "#ffe3e0"] },
+      "red-on-booth": { "role": "secondary", "displayName": "Booth Red", "canonical": "#ff4a3d", "tonalRamp": ["#2b0705", "#520e0a", "#a8170f", "#d7261e", "#ff4a3d", "#ff7c72", "#ffb3ad", "#ffe3e0"] },
+      "ink": { "role": "neutral", "displayName": "Shelf Ink", "canonical": "#0e0d0b", "tonalRamp": ["#0e0d0b", "#1c1a17", "#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#2b2824", "tonalRamp": ["#0e0d0b", "#1c1a17", "#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7"] },
+      "ink-3": { "role": "neutral", "displayName": "Ink 3", "canonical": "#5c564e", "tonalRamp": ["#0e0d0b", "#1c1a17", "#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7"] },
+      "booth": { "role": "neutral", "displayName": "Booth Black", "canonical": "#0e0d0b", "tonalRamp": ["#0e0d0b", "#1c1a17", "#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7"] },
+      "booth-2": { "role": "neutral", "displayName": "Booth Shelf", "canonical": "#1c1a17", "tonalRamp": ["#0e0d0b", "#1c1a17", "#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7"] },
+      "on-booth": { "role": "neutral", "displayName": "Booth Paper", "canonical": "#f1efea", "tonalRamp": ["#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7", "#f1efea", "#fbfaf7"] },
+      "on-booth-2": { "role": "neutral", "displayName": "Booth Muted", "canonical": "#b9b2a6", "tonalRamp": ["#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7", "#f1efea", "#fbfaf7"] },
+      "wall": { "role": "neutral", "displayName": "Pegboard", "canonical": "#f1efea", "tonalRamp": ["#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7", "#f1efea", "#fbfaf7"] },
+      "wall-2": { "role": "neutral", "displayName": "Back Wall", "canonical": "#e4e0d7", "tonalRamp": ["#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7", "#f1efea", "#fbfaf7"] },
+      "paper": { "role": "neutral", "displayName": "Card Stock", "canonical": "#fbfaf7", "tonalRamp": ["#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7", "#f1efea", "#fbfaf7"] },
+      "rule": { "role": "neutral", "displayName": "Shelf Rule", "canonical": "#cfc9bd", "tonalRamp": ["#2b2824", "#5c564e", "#8a8378", "#b9b2a6", "#cfc9bd", "#e4e0d7", "#f1efea", "#fbfaf7"] },
+      "hole": { "role": "neutral", "displayName": "Peg Hole", "canonical": "#c9c3b7", "tonalRamp": ["#2b2824", "#5c564e", "#8a8378", "#c9c3b7", "#cfc9bd", "#e4e0d7", "#f1efea", "#fbfaf7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Page titles and the hero album title; Archivo 900 at 62 width, uppercase, balanced." },
+      "headline": { "displayName": "Headline", "purpose": "Section titles, usually set inside a gold header card." },
+      "title": { "displayName": "Title", "purpose": "Jewel-case, flyer and track titles." },
+      "body": { "displayName": "Body", "purpose": "Running copy, 34 to 58ch, pretty wrap." },
+      "label": { "displayName": "Label", "purpose": "Nav links, meta lines, footer column heads, dock status, tab labels." },
+      "button": { "displayName": "Button", "purpose": "Button labels, tracked uppercase." },
+      "hand": { "displayName": "Hand", "purpose": "Permanent Marker photo captions and booking tear-off tabs only." }
+    },
+    "shadows": [
+      { "name": "pinned", "value": "0 1px 1px rgb(14 13 11 / 0.12), 0 14px 28px -14px rgb(14 13 11 / 0.45)", "purpose": "Header cards, jewel cases, merch cards and flyers at rest; button hover." },
+      { "name": "lifted", "value": "0 2px 3px rgb(14 13 11 / 0.14), 0 26px 44px -20px rgb(14 13 11 / 0.55)", "purpose": "Hero poster and endcap, photo prints, flyers and merch on hover." },
+      { "name": "sticker", "value": "0 1px 1px rgb(14 13 11 / 0.2), 0 8px 14px -8px rgb(14 13 11 / 0.5)", "purpose": "Price-gun stickers and tags." },
+      { "name": "push-pin", "value": "0 2px 2px rgb(14 13 11 / 0.35)", "purpose": "Red push pin heads." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Settle, pin and drop entrances; jewel-case hinge; track row growth; link underline draw." },
+      { "name": "ease-out-quart", "value": "cubic-bezier(0.25, 1, 0.5, 1)", "purpose": "Button state transitions (180ms)." },
+      { "name": "ease-overshoot", "value": "cubic-bezier(0.34, 1.45, 0.5, 1)", "purpose": "Slap and stamp entrances (520ms)." },
+      { "name": "reveal-up", "value": "translateY(2.25rem) to none, opacity 700ms / transform 900ms", "purpose": "Below-the-fold copy and blocks settling in." },
+      { "name": "reveal-pin", "value": "translateY(-1.5rem) rotate(2.5deg) to none", "purpose": "Section header cards, flyers and merch dropping onto the wall." },
+      { "name": "enter-slap", "value": "scale(1.22) rotate(-7deg) to none, 520ms overshoot", "purpose": "Hero header cards only; CSS-only, plays from first paint." },
+      { "name": "enter-stamp", "value": "scale(1.6) rotate(-18deg) to none, 520ms overshoot", "purpose": "Stickers stamped on." },
+      { "name": "enter-drop", "value": "translateY(-1.75rem) rotate(-1.4deg), slight bounce, 820ms", "purpose": "The hero poster pinned to the wall." },
+      { "name": "button-press", "value": "translateY(1px) scale(0.985)", "purpose": "Active state on every button." },
+      { "name": "reduced-motion", "value": "animations and transitions to 0.001ms; reveals and entrances shown in place; parallax, spin, ticker off", "purpose": "Full reduced-motion treatment." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Red Button",
+      "kind": "button",
+      "refersTo": "button-red",
+      "description": "Play and book actions.",
+      "html": "<button class=\"ds-btn ds-btn-red\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"M7 4.5v15l12.5-7.5z\" fill=\"currentColor\"/></svg>Play The Return</button>",
+      "css": ".ds-btn { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.6rem; padding: 0 1.4rem; font-family: Archivo, sans-serif; font-weight: 800; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; border: 0; border-radius: 2px; cursor: pointer; transition: transform 180ms cubic-bezier(0.25,1,0.5,1), background-color 180ms cubic-bezier(0.25,1,0.5,1), color 180ms cubic-bezier(0.25,1,0.5,1), box-shadow 180ms cubic-bezier(0.25,1,0.5,1); } .ds-btn:active { transform: translateY(1px) scale(0.985); } .ds-btn:focus-visible { outline: 3px solid var(--red, #d7261e); outline-offset: 3px; } .ds-btn-red { background: var(--red, #d7261e); color: #fff; } .ds-btn-red:hover { background: var(--red-deep, #a8170f); box-shadow: 0 1px 1px rgb(14 13 11 / 0.12), 0 14px 28px -14px rgb(14 13 11 / 0.45); }"
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Default call to action on the wall and gold bands.",
+      "html": "<a href=\"#\" class=\"ds-btn-ink\">The whole shop <svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\" stroke=\"currentColor\" stroke-width=\"2.25\" stroke-linecap=\"square\"/></svg></a>",
+      "css": ".ds-btn-ink { display: inline-flex; min-height: 3rem; align-items: center; gap: 0.6rem; padding: 0 1.4rem; font-family: Archivo, sans-serif; font-weight: 800; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; border-radius: 2px; background: var(--ink, #0e0d0b); color: var(--gold, #f2b705); transition: background-color 180ms cubic-bezier(0.25,1,0.5,1), box-shadow 180ms cubic-bezier(0.25,1,0.5,1), transform 180ms cubic-bezier(0.25,1,0.5,1); } .ds-btn-ink:hover { background: var(--ink-2, #2b2824); box-shadow: 0 1px 1px rgb(14 13 11 / 0.12), 0 14px 28px -14px rgb(14 13 11 / 0.45); } .ds-btn-ink:active { transform: translateY(1px) scale(0.985); } .ds-btn-ink:focus-visible { outline: 3px solid var(--red, #d7261e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action; 2px inset stroke that fills ink on hover.",
+      "html": "<button class=\"ds-btn-line\">Browse the wall</button>",
+      "css": ".ds-btn-line { display: inline-flex; min-height: 3rem; align-items: center; padding: 0 1.4rem; font-family: Archivo, sans-serif; font-weight: 800; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; border: 0; border-radius: 2px; background: transparent; color: var(--ink, #0e0d0b); box-shadow: inset 0 0 0 2px currentColor; cursor: pointer; transition: background-color 180ms cubic-bezier(0.25,1,0.5,1), color 180ms cubic-bezier(0.25,1,0.5,1), transform 180ms cubic-bezier(0.25,1,0.5,1); } .ds-btn-line:hover { background: var(--ink, #0e0d0b); color: var(--wall, #f1efea); } .ds-btn-line:active { transform: translateY(1px) scale(0.985); } .ds-btn-line:focus-visible { outline: 3px solid var(--red, #d7261e); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Card",
+      "kind": "custom",
+      "refersTo": "header-card",
+      "description": "Gold section title pinned to the pegboard.",
+      "html": "<div class=\"ds-wall\"><h2 class=\"ds-header-card\">Off the wall</h2></div>",
+      "css": ".ds-wall { padding: 2rem; background-color: #f1efea; background-image: radial-gradient(circle at center, #c9c3b7 0 2.1px, rgb(255 255 255 / 0.65) 2.4px 2.9px, transparent 3.1px); background-size: 1.75rem 1.75rem; background-position: 0.875rem 0.875rem; } .ds-header-card { display: inline-block; margin: 0; background: var(--gold, #f2b705); color: var(--ink, #0e0d0b); padding: 0.18em 0.32em 0.1em; box-shadow: 0 1px 1px rgb(14 13 11 / 0.12), 0 14px 28px -14px rgb(14 13 11 / 0.45); rotate: -1.5deg; font-family: Archivo, 'Arial Narrow', sans-serif; font-weight: 900; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-size: 4rem; line-height: 0.86; text-transform: uppercase; }"
+    },
+    {
+      "name": "Price Tag",
+      "kind": "chip",
+      "refersTo": "price-tag",
+      "description": "Price-gun sticker in red with tabular numerals.",
+      "html": "<span class=\"ds-price\">$25</span>",
+      "css": ".ds-price { display: inline-flex; align-items: center; background: var(--red, #d7261e); color: #fff; padding: 0.375rem 0.625rem 0.25rem; border-radius: 2px; rotate: -4deg; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 70%; font-variation-settings: 'wdth' 70; font-size: 1.5rem; line-height: 0.92; font-variant-numeric: tabular-nums; text-transform: uppercase; box-shadow: 0 1px 1px rgb(14 13 11 / 0.2), 0 8px 14px -8px rgb(14 13 11 / 0.5); }"
+    },
+    {
+      "name": "Round Sticker",
+      "kind": "chip",
+      "refersTo": "sticker-round",
+      "description": "Round price-gun sticker for short words like Sale or Coming soon.",
+      "html": "<span class=\"ds-sticker\">Coming<br>soon</span>",
+      "css": ".ds-sticker { display: inline-flex; align-items: center; justify-content: center; text-align: center; width: 6rem; height: 6rem; border-radius: 999px; background: var(--red, #d7261e); color: #fff; rotate: 14deg; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 70%; font-variation-settings: 'wdth' 70; font-size: 1.25rem; line-height: 0.92; text-transform: uppercase; box-shadow: 0 1px 1px rgb(14 13 11 / 0.2), 0 8px 14px -8px rgb(14 13 11 / 0.5); }"
+    },
+    {
+      "name": "Flyer Card",
+      "kind": "card",
+      "refersTo": "flyer",
+      "description": "Paper flyer pinned to the board; lifts on hover.",
+      "html": "<a href=\"#\" class=\"ds-flyer\"><span class=\"ds-pin\"></span><span class=\"ds-flyer-title\">The Lion's Den</span><span class=\"ds-flyer-body\">Kat's podcast. Music, wisdom and horsepower.</span><span class=\"ds-flyer-cta\">Tune in <span aria-hidden=\"true\">&rarr;</span></span></a>",
+      "css": ".ds-flyer { position: relative; display: block; width: 16rem; padding: 1.25rem; background: var(--paper, #fbfaf7); color: var(--ink, #0e0d0b); text-decoration: none; rotate: -1.5deg; box-shadow: 0 1px 1px rgb(14 13 11 / 0.12), 0 14px 28px -14px rgb(14 13 11 / 0.45); transition: transform 500ms cubic-bezier(0.16,1,0.3,1), box-shadow 500ms cubic-bezier(0.16,1,0.3,1); } .ds-flyer:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 2px 3px rgb(14 13 11 / 0.14), 0 26px 44px -20px rgb(14 13 11 / 0.55); } .ds-flyer:focus-visible { outline: 3px solid var(--red, #d7261e); outline-offset: 3px; } .ds-pin { position: absolute; top: -0.375rem; left: 50%; translate: -50% 0; width: 0.85rem; height: 0.85rem; border-radius: 999px; background: var(--red, #d7261e); box-shadow: 0 2px 2px rgb(14 13 11 / 0.35); } .ds-flyer-title { display: block; font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-size: 2.5rem; line-height: 0.86; text-transform: uppercase; } .ds-flyer-body { display: block; margin-top: 0.5rem; font-size: 0.875rem; color: var(--ink-2, #2b2824); } .ds-flyer-cta { display: flex; justify-content: space-between; margin-top: 1rem; padding-top: 0.75rem; border-top: 2px solid var(--ink, #0e0d0b); font-family: Archivo, sans-serif; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.875rem; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Sticky booth bar, gold rule, draw-in underline links, red Book Kat button.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-nav-mark\">Klondike Kat</span><nav class=\"ds-nav-links\"><a href=\"#\" class=\"ds-nav-link is-active\">Music</a><a href=\"#\" class=\"ds-nav-link\">Shop</a><a href=\"#\" class=\"ds-nav-link\">Shows</a><a href=\"#\" class=\"ds-nav-book\">Book Kat</a></nav></header>",
+      "css": ".ds-nav { display: flex; align-items: center; height: 4rem; padding: 0 1.5rem; background: var(--booth, #0e0d0b); border-bottom: 2px solid var(--gold, #f2b705); } .ds-nav-mark { font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-size: 2rem; line-height: 1; text-transform: uppercase; color: var(--gold, #f2b705); } .ds-nav-links { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; } .ds-nav-link { display: flex; min-height: 2.75rem; align-items: center; padding: 0 0.75rem; font-family: Archivo, sans-serif; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8125rem; color: var(--on-booth, #f1efea); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0% 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size 260ms cubic-bezier(0.16,1,0.3,1), color 150ms; } .ds-nav-link:hover, .ds-nav-link.is-active { color: var(--gold, #f2b705); background-size: 100% 2px; } .ds-nav-link:focus-visible { outline: 3px solid var(--gold, #f2b705); outline-offset: 3px; } .ds-nav-book { margin-left: 1rem; display: inline-flex; min-height: 2.5rem; align-items: center; padding: 0 1rem; border-radius: 2px; background: var(--red, #d7261e); color: #fff; font-family: Archivo, sans-serif; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8125rem; text-decoration: none; } .ds-nav-book:hover { background: var(--red-deep, #a8170f); }"
+    },
+    {
+      "name": "Now Playing Dock",
+      "kind": "custom",
+      "refersTo": "now-playing-dock",
+      "description": "Site-wide preview player bar with red top rule and Booth Red status.",
+      "html": "<div class=\"ds-dock\"><span class=\"ds-dock-art\"></span><div class=\"ds-dock-meta\"><p class=\"ds-dock-status\"><span class=\"ds-eq\"><span></span><span></span><span></span></span>Now playing</p><p class=\"ds-dock-title\">The Return</p></div><button class=\"ds-dock-play\" aria-label=\"Pause The Return\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" fill=\"currentColor\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" fill=\"currentColor\"/></svg></button></div>",
+      "css": ".ds-dock { display: flex; align-items: center; gap: 1rem; height: 4.5rem; padding: 0 1.5rem; background: var(--booth, #0e0d0b); color: var(--on-booth, #f1efea); border-top: 2px solid var(--red, #d7261e); } .ds-dock-art { width: 3rem; height: 3rem; background: var(--booth-2, #1c1a17); flex-shrink: 0; } .ds-dock-meta { flex: 1; min-width: 0; } .ds-dock-meta p { margin: 0; } .ds-dock-status { display: flex; align-items: center; gap: 0.5rem; font-family: Archivo, sans-serif; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.6875rem; color: var(--red-on-booth, #ff4a3d); } .ds-dock-title { font-family: Archivo, sans-serif; font-weight: 900; font-stretch: 62%; font-variation-settings: 'wdth' 62; font-size: 1.6rem; line-height: 1; text-transform: uppercase; } .ds-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 0.9rem; } .ds-eq span { width: 3px; height: 100%; background: currentColor; transform-origin: bottom; animation: ds-eq 900ms ease-in-out infinite; } .ds-eq span:nth-child(2) { animation-delay: -300ms; } .ds-eq span:nth-child(3) { animation-delay: -600ms; } @keyframes ds-eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } } @media (prefers-reduced-motion: reduce) { .ds-eq span { animation: none; } } .ds-dock-play { display: flex; width: 3rem; height: 3rem; align-items: center; justify-content: center; border: 0; border-radius: 999px; background: var(--red, #d7261e); color: #fff; cursor: pointer; transition: transform 150ms; } .ds-dock-play:active { transform: scale(0.95); } .ds-dock-play:focus-visible { outline: 3px solid var(--gold, #f2b705); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The New Release Wall",
+    "overview": "The site is a Houston record shop on release day: a bright, fluorescent-lit pegboard wall with things pinned, taped and slapped onto it, and a black back-room listening booth where the music plays. Bright sections sit on punched pegboard (warm off-white with a 1.75rem hole grid); dark sections are the booth, the video room, the header and the footer. Gold is the shop's signage: header cards, ticker, nav accents, the active track. Red is the price gun and the on-air light.\n\nDensity is shop-floor, not gallery: big condensed uppercase type, cards rotated a degree or two off true, physical objects (jewel cases that open on a hinge, discs that spin while their track plays, price stickers, push pins, masking tape, handwritten marker captions). Everything stays legible: the rotations are small, contrast stays AA, and every section ends in a play or a buy.\n\nMotion behaves like objects landing on the wall. Above the fold it is pure CSS and plays from first paint; below the fold it reveals once on scroll. Reduced motion removes every transform.",
+    "keyCharacteristics": [
+      "Two grounds only: bright pegboard wall and black booth.",
+      "Gold for signage and structure, red for live, playing, price and sale.",
+      "One typeface, Archivo, flexed from 62 width (display) to 100 width (labels, buttons, body), plus Permanent Marker for handwritten captions.",
+      "Square-cornered paper and plastic (2px), round only where the real object is round (stickers, pins, discs, play buttons).",
+      "Paper objects carry soft drop shadows as if pinned off the wall.",
+      "A site-wide preview player keeps the music going across routes."
+    ],
+    "rules": [
+      { "name": "The On-Air Rule", "body": "Red means something is happening: playing, live, priced, on sale, or pinned. Interface chrome, decoration and section titles never take red; on black, red text always uses Booth Red.", "section": "colors" },
+      { "name": "The Signage Rule", "body": "Gold labels the shop (section titles, structure, the active item). It is never a gradient, frame, filigree or metallic finish.", "section": "colors" },
+      { "name": "The One Family Rule", "body": "Hierarchy comes from Archivo's width and weight axes, not from extra families. Permanent Marker is the only second voice and it only captions.", "section": "typography" },
+      { "name": "The Tabular Price Rule", "body": "Prices, track numbers and preview times use tabular numerals.", "section": "typography" },
+      { "name": "The Off-The-Wall Rule", "body": "Only physical objects cast shadows; panels, sections and booth surfaces do not.", "section": "elevation" },
+      { "name": "The First Paint Rule", "body": "Nothing above the fold waits on hydration; its motion is pure CSS.", "section": "components" },
+      { "name": "The Still Wall Rule", "body": "Under reduced motion, every reveal, entrance, parallax, spin and ticker stops; content simply appears in place.", "section": "components" }
+    ],
+    "dos": [
+      "Do set every bright section on the pegboard and every listening or viewing room in the booth.",
+      "Do title sections with a gold header card that pins in; reserve the slap entrance for hero header cards.",
+      "Do use red only for play, live, now-playing, price, sale and soon stickers, and push pins; use Booth Red (red-on-booth) for red text on black.",
+      "Do give paper objects the pinned shadow at rest and the lifted shadow on hover.",
+      "Do keep every section one move from a play or a buy, and say plainly when a purchase hands off to the legacy store.",
+      "Do run above-the-fold motion in CSS and gate all transforms behind reduced motion."
+    ],
+    "donts": [
+      "Don't use gold as ornament: no gradients, metallic sheens, filigree frames or luxury trim.",
+      "Don't put red on decorative type, chrome or section titles.",
+      "Don't round corners past 2px on anything that is not a round object.",
+      "Don't add a second display or body family; flex Archivo's width axis instead.",
+      "Don't invent venues, dates, testimonials, press quotes or streaming numbers to fill a flyer or a board.",
+      "Don't let motion delay the play button or the hero on a phone."
+    ]
+  }
+}

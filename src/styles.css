@@ -2,99 +2,89 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
- * Klondike Kat design system.
- * Single dark theme: warm near-black base, molten gold accent, ember secondary.
- * All colors are oklch tokens. Never hardcode colors in components.
+ * Klondike Kat / New Release Wall.
+ * Ground: fluorescent-lit pegboard. Ink: shelf black. Gold: header cards, price, structure.
+ * Red: only what is live, playing, or on sale.
  */
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-ring-offset-background: var(--background);
-  --color-ember: var(--ember);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-signal-green: var(--signal-green);
-  --font-display: "Anton", "Arial Narrow", sans-serif;
-  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
-  --font-podcast: "Roboto Slab", Rockwell, Georgia, serif;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --color-background: var(--wall);
+  --color-foreground: var(--ink);
+  --color-card: var(--paper);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--paper);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--ink);
+  --color-primary-foreground: var(--gold);
+  --color-secondary: var(--wall-2);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--wall-2);
+  --color-muted-foreground: var(--ink-3);
+  --color-accent: var(--gold);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--red);
+  --color-destructive-foreground: #fff;
+  --color-border: var(--rule);
+  --color-input: var(--rule);
+  --color-ring: var(--red);
+
+  --color-wall: var(--wall);
+  --color-wall-2: var(--wall-2);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-booth: var(--booth);
+  --color-booth-2: var(--booth-2);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-red-on-booth: var(--red-on-booth);
+  --color-on-booth: var(--on-booth);
+  --color-on-booth-2: var(--on-booth-2);
+  --color-rule: var(--rule);
+
+  --font-display: "Archivo", "Arial Narrow", sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-hand: "Permanent Marker", "Archivo", cursive;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 :root {
-  --radius: 0.25rem;
+  --wall: #f1efea;
+  --wall-2: #e4e0d7;
+  --paper: #fbfaf7;
+  --ink: #0e0d0b;
+  --ink-2: #2b2824;
+  --ink-3: #5c564e;
+  --booth: #0e0d0b;
+  --booth-2: #1c1a17;
+  --on-booth: #f1efea;
+  --on-booth-2: #b9b2a6;
+  --gold: #f2b705;
+  --gold-deep: #8a6500;
+  --red: #d7261e;
+  --red-deep: #a8170f;
+  /* red as text on booth black: #d7261e is ~3.9:1 there, this is ~5.8:1 */
+  --red-on-booth: #ff4a3d;
+  --rule: #cfc9bd;
+  --hole: #c9c3b7;
+  --radius: 2px;
 
-  --background: oklch(0.135 0.008 60);
-  --foreground: oklch(0.955 0.008 85);
+  --shadow-pin: 0 1px 1px rgb(14 13 11 / 0.12), 0 14px 28px -14px rgb(14 13 11 / 0.45);
+  --shadow-lift: 0 2px 3px rgb(14 13 11 / 0.14), 0 26px 44px -20px rgb(14 13 11 / 0.55);
+  --nav-h: 4rem;
+  --dock-h: 0px;
+  --tab-h: 0px;
 
-  --surface: oklch(0.185 0.011 62);
-  --surface-2: oklch(0.235 0.014 62);
-
-  --card: oklch(0.185 0.011 62);
-  --card-foreground: oklch(0.955 0.008 85);
-  --popover: oklch(0.185 0.011 62);
-  --popover-foreground: oklch(0.955 0.008 85);
-
-  --primary: oklch(0.795 0.148 79);
-  --primary-foreground: oklch(0.16 0.015 60);
-
-  --secondary: oklch(0.235 0.014 62);
-  --secondary-foreground: oklch(0.955 0.008 85);
-
-  --muted: oklch(0.235 0.014 62);
-  --muted-foreground: oklch(0.735 0.018 75);
-
-  --accent: oklch(0.235 0.02 62);
-  --accent-foreground: oklch(0.795 0.148 79);
-
-  --ember: oklch(0.64 0.185 42);
-  --signal-green: oklch(0.72 0.17 145);
-
-  --destructive: oklch(0.62 0.21 27);
-  --destructive-foreground: oklch(0.97 0.01 85);
-
-  --border: oklch(0.3 0.014 65);
-  --input: oklch(0.3 0.014 65);
-  --ring: oklch(0.795 0.148 79);
-
-  /* Elevation + light */
-  --shadow-low: 0 1px 2px oklch(0 0 0 / 0.4);
-  --shadow-elevated: 0 18px 40px -22px oklch(0 0 0 / 0.85);
-  --glow-gold: 0 0 0 1px color-mix(in oklch, var(--primary) 40%, transparent),
-    0 14px 38px -18px color-mix(in oklch, var(--primary) 45%, transparent);
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-
-.dark {
-  --background: oklch(0.135 0.008 60);
-  --foreground: oklch(0.955 0.008 85);
+  color-scheme: light;
 }
 
 @layer base {
@@ -103,16 +93,22 @@
   }
 
   html {
-    scroll-behavior: smooth;
+    background: var(--booth);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    overflow-x: clip;
+    background-color: var(--wall);
+    color: var(--ink);
     font-family: var(--font-sans);
-    font-size: 1rem;
-    line-height: 1.65;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-variation-settings: "wdth" 100;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    caret-color: var(--red);
   }
 
   h1,
@@ -120,212 +116,12 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    line-height: 0.92;
+    font-weight: 900;
+    font-stretch: 62%;
+    font-variation-settings: "wdth" 62;
+    line-height: 0.86;
+    letter-spacing: -0.005em;
     text-transform: uppercase;
-  }
-
-  ::selection {
-    background: var(--color-primary);
-    color: var(--color-primary-foreground);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 3px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* Film-grain overlay for photography */
-@utility grain {
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.22;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
-  }
-}
-
-/* Gold gradient text for display headings */
-@utility text-gold {
-  background-image: linear-gradient(
-    170deg,
-    oklch(0.9 0.09 92) 0%,
-    oklch(0.8 0.15 79) 42%,
-    oklch(0.62 0.14 62) 100%
-  );
-  background-clip: text;
-  color: transparent;
-}
-
-@utility marquee-track {
-  display: inline-flex;
-  min-width: 100%;
-  flex-shrink: 0;
-  align-items: center;
-  animation: kk-marquee 38s linear infinite;
-}
-
-@keyframes kk-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-@utility link-sweep {
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -3px;
-    height: 2px;
-    width: 100%;
-    transform: scaleX(0);
-    transform-origin: left;
-    background: var(--color-primary);
-    transition: transform 220ms ease;
-  }
-
-  &:hover::after {
-    transform: scaleX(1);
-  }
-}
-
-/* ---- Native-app mobile shell helpers ---- */
-
-@utility pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-@utility pt-safe {
-  padding-top: env(safe-area-inset-top, 0px);
-}
-
-/* Bottom tab bar clearance on mobile */
-@utility app-shell-pad {
-  padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
-
-  @media (width >= 1024px) {
-    padding-bottom: 0;
-  }
-}
-
-/* Horizontal snap rail used for mobile carousels */
-@utility snap-rail {
-  display: flex;
-  gap: 0.875rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  & > * {
-    scroll-snap-align: start;
-    flex: 0 0 78%;
-  }
-
-  @media (width >= 640px) {
-    & > * {
-      flex: 0 0 46%;
-    }
-  }
-}
-
-@utility tap-none {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Themed scrollbars — thin gold thumb on the dark page surface */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklch, var(--primary) 55%, var(--surface)) var(--background);
-}
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-
-::-webkit-scrollbar-thumb {
-  background: color-mix(in oklch, var(--primary) 45%, var(--surface));
-  border: 3px solid var(--background);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
-}
-
-::-webkit-scrollbar-corner {
-  background: var(--background);
-}
-
-@keyframes kk-sheet-in {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@utility sheet-in {
-  animation: kk-sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    overflow-x: hidden;
-    overscroll-behavior-y: none;
-  }
-}
-
-/* ---- Refinement layer: elevation, motion, rhythm ---- */
-
-@layer base {
-  body {
-    text-rendering: optimizeLegibility;
-  }
-
-  h1,
-  h2 {
     text-wrap: balance;
   }
 
@@ -333,87 +129,449 @@ html {
     text-wrap: pretty;
   }
 
-  img {
-    -webkit-user-drag: none;
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 2px;
+  }
+
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline-color: var(--color-primary);
-    border-radius: 2px;
-  }
-}
-
-/* Elevated surface card */
-@utility card-elevated {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-elevated);
-  transition:
-    border-color 220ms var(--ease-out-expo),
-    box-shadow 220ms var(--ease-out-expo),
-    transform 220ms var(--ease-out-expo);
-
-  &:hover {
-    border-color: color-mix(in oklch, var(--primary) 60%, var(--border));
-    box-shadow: var(--glow-gold);
-  }
-}
-
-/* Subtle lift on pointer devices only */
-@utility hover-lift {
-  transition: transform 240ms var(--ease-out-expo);
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      transform: translateY(-3px);
-    }
-  }
-}
-
-/* Thin gold rule used to open sections */
-@utility rule-gold {
-  height: 1px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    color-mix(in oklch, var(--primary) 70%, transparent),
-    transparent 70%
-  );
-}
-
-/* Image zoom container helper */
-@utility media-zoom {
-  overflow: hidden;
-
-  & img {
-    transition:
-      transform 600ms var(--ease-out-expo),
-      opacity 300ms ease;
-    will-change: transform;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover img {
-      transform: scale(1.045);
-    }
-  }
-}
-
-/* Bottom scrim so text stays legible over photography */
-@utility media-scrim {
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(to top, oklch(0.135 0.008 60 / 0.72), transparent 55%);
-  }
-}
-
-@utility focus-ring {
-  &:focus-visible {
-    outline: 2px solid var(--color-primary);
+    outline: 3px solid var(--red);
     outline-offset: 3px;
   }
+
+  .booth :focus-visible,
+  .on-booth :focus-visible {
+    outline-color: var(--gold);
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ink-3) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------- Materials ---------- */
+
+/* Punched pegboard: the ground of every bright section. */
+@utility pegboard {
+  background-color: var(--wall);
+  background-image: radial-gradient(
+    circle at center,
+    var(--hole) 0 2.1px,
+    rgb(255 255 255 / 0.65) 2.4px 2.9px,
+    transparent 3.1px
+  );
+  background-size: 1.75rem 1.75rem;
+  background-position: 0.875rem 0.875rem;
+}
+
+/* The back-room listening booth and video room. */
+@utility booth {
+  background-color: var(--booth);
+  color: var(--on-booth);
+}
+
+/* Condensed display voice, usable on any element. */
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+
+@utility display-wide {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@utility hand {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gold header card: the section title, slapped onto the wall. */
+@utility header-card {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 0.18em 0.32em 0.1em;
+  box-shadow: var(--shadow-pin);
+  rotate: -1.5deg;
+}
+
+/* Price-gun / shop sticker. */
+@utility sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-variation-settings: "wdth" 70;
+  text-transform: uppercase;
+  line-height: 0.92;
+  box-shadow: 0 1px 1px rgb(14 13 11 / 0.2), 0 8px 14px -8px rgb(14 13 11 / 0.5);
+}
+
+/* Masking-tape strip for things taped to the wall. */
+@utility tape {
+  position: absolute;
+  width: 5.5rem;
+  height: 1.5rem;
+  background: rgb(236 226 196 / 0.82);
+  box-shadow: 0 1px 1px rgb(14 13 11 / 0.1);
+  mix-blend-mode: multiply;
+}
+
+/* Push pin. */
+@utility pin {
+  position: absolute;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: var(--red);
+  box-shadow: 0 2px 2px rgb(14 13 11 / 0.35);
+  z-index: 3;
+}
+
+@utility tap-none {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Controls ---------- */
+
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 1.4rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 180ms var(--ease-out-quart),
+    background-color 180ms var(--ease-out-quart),
+    color 180ms var(--ease-out-quart),
+    box-shadow 180ms var(--ease-out-quart);
+  -webkit-tap-highlight-color: transparent;
+
+  &:active {
+    transform: translateY(1px) scale(0.985);
+  }
+}
+
+@utility btn-ink {
+  background: var(--ink);
+  color: var(--gold);
+
+  &:hover {
+    background: var(--ink-2);
+    box-shadow: var(--shadow-pin);
+  }
+}
+
+@utility btn-red {
+  background: var(--red);
+  color: #fff;
+
+  &:hover {
+    background: var(--red-deep);
+    box-shadow: var(--shadow-pin);
+  }
+}
+
+@utility btn-gold {
+  background: var(--gold);
+  color: var(--ink);
+
+  &:hover {
+    background: #ffc61a;
+    box-shadow: var(--shadow-pin);
+  }
+}
+
+@utility btn-line {
+  box-shadow: inset 0 0 0 2px currentColor;
+
+  &:hover {
+    background: var(--ink);
+    color: var(--wall);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+}
+
+@utility btn-line-booth {
+  color: var(--on-booth);
+  box-shadow: inset 0 0 0 2px rgb(241 239 234 / 0.5);
+
+  &:hover {
+    background: var(--on-booth);
+    color: var(--ink);
+  }
+}
+
+/* Underline that draws in on hover. */
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 260ms var(--ease-out-expo);
+  text-decoration: none;
+
+  &:hover,
+  &[aria-current="page"],
+  &.active {
+    background-size: 100% 2px;
+  }
+}
+
+/* Safe areas for notched phones. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Leaves room for fixed bottom chrome (tab bar + now playing dock). */
+@utility app-shell-pad {
+  padding-bottom: calc(var(--tab-h) + var(--dock-h));
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --tab-h: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- Jewel case ---------- */
+
+.jewel {
+  position: relative;
+  perspective: 1400px;
+}
+.jewel-case {
+  position: relative;
+  display: block;
+  /* hinge strip (7%) + square art (93%): the cover itself stays exactly 1:1 */
+  aspect-ratio: 100 / 93;
+  background: var(--ink);
+  box-shadow: var(--shadow-pin);
+  transform-style: preserve-3d;
+}
+.jewel-case::before {
+  /* the hinge spine */
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7%;
+  background: var(--ink);
+  box-shadow: inset -1px 0 0 rgb(241 239 234 / 0.14);
+  z-index: 2;
+}
+.jewel-case img {
+  position: absolute;
+  inset: 0 0 0 7%;
+  width: 93%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Marquee ticker ---------- */
+
+@keyframes kk-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: kk-ticker 40s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+/* Equalizer bars for the playing track. */
+@keyframes kk-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.9rem;
+}
+.eq span {
+  width: 3px;
+  height: 100%;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: kk-eq 900ms ease-in-out infinite;
+}
+.eq span:nth-child(2) {
+  animation-delay: -300ms;
+}
+.eq span:nth-child(3) {
+  animation-delay: -600ms;
+}
+.eq[data-paused] span {
+  animation-play-state: paused;
+}
+
+/* Sonner toasts in the world. */
+[data-sonner-toast] {
+  border-radius: 2px !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* ---------- Scroll reveals ----------
+ * Content is visible without JS. With JS, items wait below the fold
+ * and land once as they enter: up (settle), slap (header cards),
+ * pin (things pinned to the wall), stamp (stickers).
+ */
+.js [data-reveal]:not([data-shown]) {
+  opacity: 0;
+}
+.js [data-reveal="up"]:not([data-shown]) {
+  transform: translateY(2.25rem);
+}
+.js [data-reveal="slap"]:not([data-shown]) {
+  transform: scale(1.22) rotate(-7deg);
+}
+.js [data-reveal="pin"]:not([data-shown]) {
+  transform: translateY(-1.5rem) rotate(2.5deg);
+}
+.js [data-reveal="stamp"]:not([data-shown]) {
+  transform: scale(1.6) rotate(-18deg);
+}
+.js [data-reveal="left"]:not([data-shown]) {
+  transform: translateX(-3rem);
+}
+[data-reveal] {
+  transition:
+    opacity 700ms var(--ease-out-expo) var(--d, 0ms),
+    transform 900ms var(--ease-out-expo) var(--d, 0ms);
+}
+[data-reveal="slap"],
+[data-reveal="stamp"] {
+  transition:
+    opacity 260ms ease-out var(--d, 0ms),
+    transform 520ms cubic-bezier(0.34, 1.45, 0.5, 1) var(--d, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal]:not([data-shown]) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/*
+ * Above-the-fold entrances. Pure CSS so they play from the first paint,
+ * before (and regardless of) hydration: the hero never waits on JS.
+ */
+@keyframes kk-enter-drop {
+  from { opacity: 0; transform: translateY(-1.75rem) rotate(-1.4deg); }
+  60% { opacity: 1; transform: translateY(0.25rem) rotate(0.3deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kk-enter-up {
+  from { opacity: 0; transform: translateY(3rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kk-enter-pin {
+  from { opacity: 0; transform: translateY(-1.5rem) rotate(2.5deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kk-enter-slap {
+  from { opacity: 0; transform: scale(1.22) rotate(-7deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes kk-enter-stamp {
+  from { opacity: 0; transform: scale(1.6) rotate(-18deg); }
+  to { opacity: 1; transform: none; }
+}
+[data-enter] {
+  animation: 900ms var(--ease-out-expo) var(--d, 0ms) both;
+}
+[data-enter="drop"] { animation-name: kk-enter-drop; animation-duration: 820ms; }
+[data-enter="up"] { animation-name: kk-enter-up; animation-duration: 1000ms; }
+[data-enter="pin"] { animation-name: kk-enter-pin; }
+[data-enter="slap"],
+[data-enter="stamp"] {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+[data-enter="slap"] { animation-name: kk-enter-slap; }
+[data-enter="stamp"] { animation-name: kk-enter-stamp; }
+@media (prefers-reduced-motion: reduce) {
+  [data-enter] { animation: none; }
+}
+
+/* If the app never hydrates, nothing stays hidden. */
+@keyframes kk-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.js:not(.reveal-ready) [data-reveal]:not([data-shown]) {
+  animation: kk-failsafe 0.6s ease-out 2.5s forwards;
 }

@@ -11,33 +11,18 @@ const TABS = [
 
 export function MobileTabBar() {
   return (
-    <nav
-      aria-label="Primary"
-      className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 backdrop-blur-xl lg:hidden"
-    >
-      <ul className="mx-auto flex max-w-md items-stretch justify-between px-1">
+    <nav aria-label="Quick" className="pb-safe booth fixed inset-x-0 bottom-0 z-50 border-t-2 border-gold lg:hidden">
+      <ul className="mx-auto flex max-w-md items-stretch justify-between">
         {TABS.map(({ to, label, icon: Icon, exact }) => (
           <li key={to} className="flex-1">
             <Link
               to={to}
               activeOptions={{ exact }}
-              className="tap-none group flex min-h-[3.75rem] cursor-pointer flex-col items-center justify-center gap-1 py-2 text-muted-foreground transition-colors duration-200 active:text-primary"
-              activeProps={{ className: "text-primary" }}
+              className="tap-none flex min-h-[3.75rem] flex-col items-center justify-center gap-1 text-on-booth-2 transition-colors active:text-gold"
+              activeProps={{ className: "text-gold" }}
             >
-              {({ isActive }) => (
-                <>
-                  <span
-                    className={`flex size-8 items-center justify-center rounded-full transition-colors duration-200 ${
-                      isActive ? "bg-primary/15" : "bg-transparent"
-                    }`}
-                  >
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
-                  <span className="text-[0.625rem] font-bold tracking-[0.12em] uppercase">
-                    {label}
-                  </span>
-                </>
-              )}
+              <Icon className="size-5" strokeWidth={2.25} aria-hidden="true" />
+              <span className="display-wide text-[0.6875rem]">{label}</span>
             </Link>
           </li>
         ))}

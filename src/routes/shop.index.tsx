@@ -1,5 +1,5 @@
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { ShopFlagship } from "@/components/shop/ShopFlagship";
+import { ShopPage as ShopWall } from "@/components/shop/ShopPage";
 import { parseShopSearch } from "@/lib/shop-catalog";
 
 export const Route = createFileRoute("/shop/")({
@@ -26,7 +26,7 @@ function ShopPage() {
   const { category = "All" } = Route.useSearch();
   const navigate = Route.useNavigate();
   return (
-    <ShopFlagship
+    <ShopWall
       category={category}
       onCategoryChange={(next) => {
         void navigate({

@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MusicVault } from "@/components/music/MusicVault";
+import { MusicPage } from "@/components/music/MusicPage";
 import { diamondDre } from "@/lib/site-data";
-import musicCss from "@/styles/music.css?url";
 
 export const Route = createFileRoute("/music")({
   head: () => ({
@@ -20,8 +19,7 @@ export const Route = createFileRoute("/music")({
     ],
     links: [
       { rel: "canonical", href: "https://klondikekat.lovable.app/music" },
-      { rel: "stylesheet", href: musicCss },
     ],
   }),
-  component: MusicVault,
+  component: MusicPage,
 });

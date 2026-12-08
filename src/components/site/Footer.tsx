@@ -1,69 +1,80 @@
 import { Link } from "@tanstack/react-router";
-import { Mail } from "lucide-react";
-import { affiliations, site } from "@/lib/site-data";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
+import { site } from "@/lib/site-data";
+import { streamingDestinations } from "@/lib/music-catalog";
+import { ExternalArrow } from "@/components/kk/primitives";
+import { NAV } from "./Header";
 
 export function Footer() {
-  return (
-    <footer className="border-t border-border bg-surface">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[2fr_1fr_1fr]">
-        <div className="col-span-2 lg:col-span-1">
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["55%", "0%"]);
+  const letter = useTransform(scrollYProgress, [0, 1], reduce ? ["-0.01em", "-0.01em"] : ["0.12em", "-0.01em"]);
 
-          <h2 className="font-display text-3xl leading-none">
-            <span className="text-gold">Klondike Kat</span>
-          </h2>
-          <p className="mt-1 font-display text-lg tracking-[0.2em] text-muted-foreground">
-            {site.tagline}
-          </p>
-          <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-            Houston underground rap pioneer out of {site.city}. Thirty years deep and still
-            recording.
+  return (
+    <footer ref={ref} className="booth relative overflow-hidden border-t-4 border-gold">
+      <div className="mx-auto grid max-w-[90rem] gap-10 px-4 pt-16 pb-10 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-12">
+        <div>
+          <p className="display text-[2.75rem] text-gold">The Lyrical Lion</p>
+          <p className="mt-3 max-w-xs text-on-booth-2">
+            South Park, Houston, TX. S.P.C. since 1992. Killa Klan. Wreckless Klan.
           </p>
           <a
             href={`mailto:${site.bookingEmail}`}
-            className="link-sweep mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold break-all text-primary sm:mt-6"
+            className="mt-6 inline-block break-all text-on-booth underline decoration-gold decoration-2 underline-offset-4 hover:text-gold"
           >
-            <Mail className="size-4" aria-hidden="true" />
             {site.bookingEmail}
           </a>
         </div>
-
         <nav aria-label="Footer">
-          <h3 className="text-sm tracking-[0.18em] text-muted-foreground">Explore</h3>
-          <ul className="mt-4 space-y-2 text-sm">
-            {[
-              { to: "/music", label: "Music" },
-              { to: "/podcast", label: "Podcast" },
-              { to: "/videos", label: "Videos" },
-              { to: "/shop", label: "Shop" },
-              { to: "/events", label: "Events" },
-              { to: "/bio", label: "Bio" },
-              { to: "/booking", label: "Booking" },
-            ].map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="link-sweep cursor-pointer text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                >
-                  {l.label}
+          <p className="display-wide text-xs text-on-booth-2">The shop</p>
+          <ul className="mt-4 space-y-2">
+            {[{ to: "/", label: "Home" } as const, ...NAV, { to: "/booking", label: "Booking" } as const].map((item) => (
+              <li key={item.to}>
+                <Link to={item.to} className="link-draw text-on-booth hover:text-gold">
+                  {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-
         <div>
-          <h3 className="text-sm tracking-[0.18em] text-muted-foreground">Affiliations</h3>
-          <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            {affiliations.map((a) => (
-              <li key={a}>{a}</li>
+          <p className="display-wide text-xs text-on-booth-2">Listen elsewhere</p>
+          <ul className="mt-4 space-y-2">
+            {streamingDestinations.map((d) => (
+              <li key={d.label}>
+                <a href={d.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-on-booth hover:text-gold">
+                  {d.label} <ExternalArrow className="size-3.5" />
+                </a>
+              </li>
             ))}
           </ul>
         </div>
+        <div>
+          <p className="display-wide text-xs text-on-booth-2">Checkout</p>
+          <p className="mt-4 text-on-booth-2">
+            Orders are completed on the official store at{" "}
+            <a href={site.legacyStore} target="_blank" rel="noopener noreferrer" className="text-on-booth underline decoration-gold underline-offset-4 hover:text-gold">
+              klondikekat.com
+            </a>
+            .
+          </p>
+        </div>
       </div>
 
-      <div className="border-t border-border">
-        <p className="mx-auto max-w-7xl px-4 py-6 text-xs text-muted-foreground sm:px-6">
-          © {new Date().getFullYear()} Klondike Kat. All rights reserved.
+      <div aria-hidden="true" className="relative -mb-[0.12em] select-none overflow-hidden px-2">
+        <motion.p
+          style={{ y, letterSpacing: letter }}
+          className="display text-center text-[19.5vw] leading-[0.78] whitespace-nowrap text-gold"
+        >
+          Klondike Kat
+        </motion.p>
+      </div>
+      <div className="relative border-t border-on-booth/15">
+        <p className="mx-auto max-w-[90rem] px-4 py-4 text-xs text-on-booth-2 sm:px-8 lg:px-12">
+          &copy; {new Date().getFullYear()} Klondike Kat. All rights reserved.
         </p>
       </div>
     </footer>

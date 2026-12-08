@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PodcastExperience } from "@/components/podcast/PodcastExperience";
-import podcastCss from "@/styles/podcast.css?url";
+import { PodcastPage } from "@/components/pages/PodcastPage";
 
 const PAGE_URL = "https://klondikekat.lovable.app/podcast";
 
@@ -24,8 +23,6 @@ export const Route = createFileRoute("/podcast")({
     ],
     links: [
       { rel: "canonical", href: PAGE_URL },
-      { rel: "stylesheet", href: "/fonts/podcast/fonts.css" },
-      { rel: "stylesheet", href: podcastCss },
     ],
     scripts: [
       {
@@ -41,5 +38,5 @@ export const Route = createFileRoute("/podcast")({
       },
     ],
   }),
-  component: PodcastExperience,
+  component: PodcastPage,
 });

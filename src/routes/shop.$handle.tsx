@@ -1,7 +1,6 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
-import { formatPrice } from "@/components/site/ProductCard";
-import { DiamondDreBundle } from "@/components/site/DiamondDreBundle";
-import { ShopNotFound, ShopProductShowroom } from "@/components/shop/ShopProductShowroom";
+import { formatPrice } from "@/lib/format";
+import { DiamondDrePage, ProductPage as ProductDetail, ShopNotFound } from "@/components/shop/ProductPage";
 import { diamondDre, productAliases, products } from "@/lib/site-data";
 
 export const Route = createFileRoute("/shop/$handle")({
@@ -40,8 +39,8 @@ export const Route = createFileRoute("/shop/$handle")({
 function ProductPage() {
   const { product } = Route.useLoaderData();
   return product.handle === diamondDre.handle ? (
-    <DiamondDreBundle />
+    <DiamondDrePage />
   ) : (
-    <ShopProductShowroom key={product.handle} product={product} />
+    <ProductDetail key={product.handle} product={product} />
   );
 }
