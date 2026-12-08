@@ -5,7 +5,7 @@ import heroLowrider from "@/assets/hero-lowrider.png.asset.json";
 import lionsDen from "@/assets/lions-den-podcast.jpg.asset.json";
 import youWrongPoster from "@/assets/you-wrong-poster.jpg.asset.json";
 import katAlt from "@/assets/kat-alt.jpg.asset.json";
-import { featuredAlbum, products, site } from "@/lib/site-data";
+import { featuredAlbum, newSingles, products, site } from "@/lib/site-data";
 import { archiveReleases } from "@/lib/music-catalog";
 import { usePlayer } from "@/lib/player";
 import { formatPrice } from "@/lib/format";
@@ -145,7 +145,7 @@ const TICKER = [
   "The Lyrical Lion",
   "Killa Klan",
   "Wreckless Klan",
-  "11 new singles in the station",
+  `${newSingles.length} new singles in the station`,
 ];
 
 function Ticker() {

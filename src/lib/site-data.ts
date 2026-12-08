@@ -299,18 +299,21 @@ export type NewSingle = {
   audioUrl?: string;
 };
 
+/** Track order follows the numbering in the artist’s singles folder. Heavyweight is not in that folder and stays last. */
 export const newSingles: NewSingle[] = [
   { title: "THE RETURN", image: artTheReturn.url, audioUrl: audioTheReturn.url },
-  { title: "Heavyweight", image: artHeavyweight.url, audioUrl: audioHeavyweight.url },
-  { title: "OG", image: artOG.url, credit: "Klondike Kat x Lil Flea", audioUrl: audioOG.url },
-  { title: "Remember Me", image: artRememberMe.url, credit: "Klondike Kat x K-Rino", audioUrl: audioRememberMe.url },
-  { title: "Flowrocious", image: artFlowrocious.url, credit: "feat. Joy, The MF Explorer", audioUrl: audioFlowrocious.url },
   { title: "Forever", image: artForever.url, audioUrl: audioForever.url },
+  { title: "OG", image: artOG.url, credit: "Klondike Kat x Lil Flea", audioUrl: audioOG.url },
+  { title: "H-Town Swangin’", image: "/singles/h-town-swangin.webp", credit: "feat. Diamond Dre", audioUrl: "/audio/h-town-swangin.mp3" },
   { title: "Gun Smoke", image: artGunSmoke.url, audioUrl: audioGunSmoke.url },
-  { title: "Ride Like The Wind", image: artRideLikeTheWind.url },
-  { title: "Takeover", image: artTakeover.url, credit: "Big Boss Kill 'Em All vs BG Capone", audioUrl: audioTheTakeover.url },
-  { title: "Foolish", image: artFoolish.url, credit: "Klondike KT", audioUrl: audioFoolish.url },
+  { title: "Flowrocious", image: artFlowrocious.url, credit: "feat. Joy, The MF Explorer", audioUrl: audioFlowrocious.url },
+  { title: "Been Ballin’", image: "/singles/been-ballin.webp", credit: "Klondike Kat x Z-Ro", audioUrl: "/audio/been-ballin.mp3" },
   { title: "We Shall Reign", image: artWeShallReign.url, credit: "Klondike Kat feat. K-Rino", audioUrl: audioWeShallReign.url },
+  { title: "Foolish", image: artFoolish.url, credit: "Klondike KT", audioUrl: audioFoolish.url },
+  { title: "Remember Me", image: artRememberMe.url, credit: "Klondike Kat x K-Rino", audioUrl: audioRememberMe.url },
+  { title: "Takeover", image: artTakeover.url, credit: "Big Boss Kill 'Em All vs BG Capone", audioUrl: audioTheTakeover.url },
+  { title: "Ride Like The Wind", image: artRideLikeTheWind.url, audioUrl: "/audio/ride-like-the-wind.mp3" },
+  { title: "Heavyweight", image: artHeavyweight.url, audioUrl: audioHeavyweight.url },
 ];
 
 export type VideoItem = {
