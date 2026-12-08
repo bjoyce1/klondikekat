@@ -10,7 +10,7 @@ import { archiveReleases } from "@/lib/music-catalog";
 import { usePlayer } from "@/lib/player";
 import { formatPrice } from "@/lib/format";
 import { Arrow, PlayGlyph, Sticker, container, enter, reveal, useScrollProgress } from "@/components/kk/primitives";
-import { CrateDig, ListeningStation, singleTracks, type CaseItem } from "@/components/kk/music";
+import { CrateDig, ListeningStation, albumTracks, singleTracks, type CaseItem } from "@/components/kk/music";
 import { cn } from "@/lib/utils";
 
 export const crateItems: CaseItem[] = [
@@ -105,9 +105,19 @@ function Hero() {
               <img src={featuredAlbum.image} alt="Mob Manuscript album cover" loading="eager" />
             </span>
             <Sticker className="absolute -right-3 -bottom-3 size-14 rotate-[14deg] text-sm sm:-right-5 sm:-bottom-4 sm:size-24 sm:text-xl">
-              Coming
-              <br />
-              soon
+              {albumTracks.length > 0 ? (
+                <>
+                  {albumTracks.length}
+                  <br />
+                  {albumTracks.length === 1 ? "track" : "tracks"}
+                </>
+              ) : (
+                <>
+                  Coming
+                  <br />
+                  soon
+                </>
+              )}
             </Sticker>
           </div>
           <div className="flex min-w-0 flex-col justify-center max-sm:contents">
@@ -116,7 +126,9 @@ function Hero() {
               Mob Manuscript
             </h1>
             <p className="max-w-[34ch] text-ink-2 max-sm:col-span-2 sm:mt-3">
-              The new full-length from the Lyrical Lion. Tracklist and audio land here first; until then, the new singles are spinning.
+              {albumTracks.length > 0
+                ? `The new full-length from the Lyrical Lion. ${albumTracks.length} ${albumTracks.length === 1 ? "song" : "songs"} on the wall now — the full tracklist plays on the music page.`
+                : "The new full-length from the Lyrical Lion. Tracklist and audio land here first; until then, the new singles are spinning."}
             </p>
             <div className="flex flex-wrap gap-3 max-sm:col-span-2 sm:mt-5">
               <button

@@ -6,7 +6,7 @@ import { streamingDestinations } from "@/lib/music-catalog";
 import { usePlayer } from "@/lib/player";
 import { formatPrice } from "@/lib/format";
 import { Arrow, ExternalArrow, PlayGlyph, Sticker, container, enter, reveal, useScrollProgress } from "@/components/kk/primitives";
-import { CrateDig, ListeningStation, singleTracks } from "@/components/kk/music";
+import { AlbumTrackList, CrateDig, ListeningStation, albumTracks, singleTracks } from "@/components/kk/music";
 import { crateItems } from "@/components/home/Home";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -125,6 +125,8 @@ function ReturnSingle() {
 }
 
 function Endcap() {
+  const hasTracks = albumTracks.length > 0;
+
   return (
     <section aria-labelledby="endcap-title" className="relative overflow-hidden border-y-2 border-ink bg-gold">
       <div className={cn(container, "grid items-center gap-10 py-16 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:py-20")}>
@@ -133,9 +135,19 @@ function Endcap() {
             <img src={featuredAlbum.image} alt="Mob Manuscript cover" loading="lazy" />
           </span>
           <Sticker className="absolute -top-5 -right-6 rotate-12">
-            Coming
-            <br />
-            soon
+            {hasTracks ? (
+              <>
+                {albumTracks.length}
+                <br />
+                {albumTracks.length === 1 ? "track" : "tracks"}
+              </>
+            ) : (
+              <>
+                Coming
+                <br />
+                soon
+              </>
+            )}
           </Sticker>
         </div>
         <div>
@@ -143,8 +155,15 @@ function Endcap() {
             Mob Manuscript
           </h2>
           <p {...reveal("up", 100)} className="mt-4 max-w-[52ch] text-lg text-ink-2">
-            The new full-length. The tracklist and audio land on this wall first, before anywhere else. Keep the station running in the meantime.
+            {hasTracks
+              ? "The new full-length, song by song. Press a row for its 60-second preview and keep browsing; it plays on."
+              : "The new full-length. The tracklist and audio land on this wall first, before anywhere else. Keep the station running in the meantime."}
           </p>
+          {hasTracks && (
+            <div {...reveal("up", 160)} className="mt-7 max-w-[46rem]">
+              <AlbumTrackList tracks={albumTracks} album={featuredAlbum.title} tone="gold" />
+            </div>
+          )}
           <a {...reveal("up", 180)} href="#listen" className="btn btn-ink mt-7">
             To the listening station <Arrow className="rotate-90" />
           </a>
