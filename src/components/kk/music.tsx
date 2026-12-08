@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useId, useRef, useState, type CSSProperties } from "react";
+import { motion, useAnimationFrame, useMotionValue, useMotionValueEvent, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { useId, useRef, useState } from "react";
 import { newSingles, type NewSingle } from "@/lib/site-data";
 import { usePlayer, type Track } from "@/lib/player";
 import { cn } from "@/lib/utils";
 import { formatPrice } from "@/lib/format";
-import { Arrow, Eq, PlayGlyph, reveal } from "./primitives";
+import { Arrow, Eq, PlayGlyph, reveal, useScrollProgress } from "./primitives";
 
 export const singleTracks: Track[] = newSingles.map((s: NewSingle) => ({
   title: s.title,
@@ -15,19 +15,36 @@ export const singleTracks: Track[] = newSingles.map((s: NewSingle) => ({
 }));
 
 /** A printed CD: the art on a disc with the hub and a sheen. Spins while its track plays. */
+/** 33⅓ rpm: one turn every 1.8s. */
+const DISC_SPEED = 200; // deg/s
+
+/**
+ * A disc with mass: it spins up when play starts and coasts down when it stops,
+ * instead of starting or freezing instantly. Velocity eases toward its target
+ * exponentially (spin-up tau 0.35s, coast-down tau 0.8s). Still under reduced motion.
+ */
 export function Disc({ image, spinning, className }: { image: string; spinning?: boolean; className?: string }) {
+  const reduce = useReducedMotion();
+  const rotate = useMotionValue(0);
+  const velocity = useRef(0);
+  const target = spinning && !reduce ? DISC_SPEED : 0;
+  useAnimationFrame((_, delta) => {
+    const v = velocity.current;
+    if (target === 0 && v === 0) return;
+    const dt = Math.min(delta, 64) / 1000;
+    const tau = target > v ? 0.35 : 0.8;
+    let next = v + (target - v) * (1 - Math.exp(-dt / tau));
+    if (target === 0 && next < 1) next = 0;
+    velocity.current = next;
+    rotate.set((rotate.get() + next * dt) % 360);
+  });
   return (
-    <span
-      aria-hidden="true"
-      className={cn("kk-disc relative block aspect-square rounded-full", className)}
-      style={{ animationPlayState: spinning ? "running" : "paused" } as CSSProperties}
-    >
+    <motion.span aria-hidden="true" className={cn("relative block aspect-square rounded-full", className)} style={{ rotate }}>
       <img src={image} alt="" className="absolute inset-0 size-full rounded-full object-cover" loading="lazy" />
       <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_30deg,rgb(255_255_255/0)_0deg,rgb(255_255_255/0.28)_40deg,rgb(255_255_255/0)_90deg,rgb(255_255_255/0)_200deg,rgb(255_255_255/0.2)_240deg,rgb(255_255_255/0)_290deg)]" />
       <span className="absolute inset-[34%] rounded-full bg-[#d9d4c9] ring-[0.35rem] ring-black/10" />
       <span className="absolute inset-[45%] rounded-full bg-booth" />
-      <style>{`.kk-disc{animation:kk-spin 1.8s linear infinite}@keyframes kk-spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.kk-disc{animation:none}}`}</style>
-    </span>
+    </motion.span>
   );
 }
 
@@ -58,7 +75,7 @@ export function ListeningStation({ tracks = singleTracks, id }: { tracks?: Track
           {/* case-sized box: the disc is centred on the art and slides straight out to the right */}
           <div className="relative mt-10 w-[64%] max-w-[23rem] sm:w-[80%]">
             <div
-              className="absolute inset-y-[3%] right-[3%] aspect-square transition-transform duration-700 ease-[var(--ease-out-expo)]"
+              className="absolute inset-y-[3%] right-[3%] aspect-square transition-transform duration-[850ms] ease-[var(--spring-slide)] motion-reduce:transition-none"
               style={{ transform: shownPlaying ? "translateX(46%)" : "translateX(9%)" }}
             >
               <Disc image={shown.image} spinning={shownPlaying} className="size-full" />
@@ -190,8 +207,12 @@ export function JewelCase({ item, className, priority }: { item: CaseItem; class
           </div>
           {/* front cover on the hinge */}
           <div
-            className="absolute inset-0 z-[4] origin-left transition-transform duration-[900ms] ease-[var(--ease-out-expo)] [backface-visibility:hidden]"
-            style={{ transform: open ? "rotateY(-118deg)" : "rotateY(0deg)" }}
+            className="absolute inset-0 z-[4] origin-left transition-transform duration-[950ms] motion-reduce:duration-0 [backface-visibility:hidden]"
+            style={{
+              transform: open ? "rotateY(-118deg)" : "rotateY(0deg)",
+              // swings open with a little give; closes on the stiffer spring so it never passes through the case
+              transitionTimingFunction: open ? "var(--spring-hinge)" : "var(--spring-slide)",
+            }}
           >
             <img
               src={item.image}
@@ -238,7 +259,7 @@ export function JewelCase({ item, className, priority }: { item: CaseItem; class
 export function CrateDig({ items, heading }: { items: CaseItem[]; heading: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const scrollYProgress = useScrollProgress(ref, ["start start", "end end"]);
   const x = useTransform(scrollYProgress, [0.05, 0.95], ["0%", `-${Math.max(0, items.length - 2.2) * 100 / items.length}%`]);
   const headingId = useId();
 

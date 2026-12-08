@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useRef } from "react";
 import heroPortrait from "@/assets/hero-portrait.jpg.asset.json";
 import { affiliations, bio, images, releases, featuredAlbum } from "@/lib/site-data";
-import { Arrow, container, reveal } from "@/components/kk/primitives";
+import { Arrow, container, reveal, useScrollProgress } from "@/components/kk/primitives";
 import { cn } from "@/lib/utils";
 
 const guests = [
@@ -35,7 +35,7 @@ export function BioPage() {
 function Booklet() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scrollYProgress = useScrollProgress(ref, ["start start", "end start"]);
   const open = useTransform(scrollYProgress, [0, 0.7], reduce ? [0, 0] : [0, -150]);
   const shade = useTransform(scrollYProgress, [0, 0.7], [0, 0.35]);
 
@@ -132,7 +132,7 @@ function Timeline() {
 
 function Credits() {
   return (
-    <section aria-labelledby="credits-title" className="pegboard py-20 md:py-28">
+    <section aria-labelledby="credits-title" className="pegboard overflow-x-clip py-20 md:py-28">
       <div className={cn(container, "grid gap-14 lg:grid-cols-2")}>
         <div>
           <h2 id="credits-title" className="text-[clamp(2.75rem,5vw,4rem)]">

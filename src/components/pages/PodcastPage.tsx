@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useRef } from "react";
 import lionsDen from "@/assets/lions-den-podcast.jpg.asset.json";
 import { pillars, transmissions } from "@/components/podcast/content";
 import { usePlayer, type Track } from "@/lib/player";
-import { Arrow, Eq, PlayGlyph, container, reveal } from "@/components/kk/primitives";
+import { Arrow, Eq, PlayGlyph, container, reveal, useScrollProgress } from "@/components/kk/primitives";
 import { cn } from "@/lib/utils";
 
 const preview: Track = {
@@ -30,7 +30,7 @@ function Hero() {
   const reduce = useReducedMotion();
   const player = usePlayer();
   const on = player.isActive(preview) && (player.playing || player.pending);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scrollYProgress = useScrollProgress(ref, ["start start", "end start"]);
   const posterY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "10%"]);
   const posterR = useTransform(scrollYProgress, [0, 1], reduce ? [-2, -2] : [-2, 2]);
 
@@ -89,7 +89,7 @@ function Pillars() {
 function Band({ title, copy, className, dir }: { title: string; copy: string; className: string; dir: 1 | -1 }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const scrollYProgress = useScrollProgress(ref, ["start end", "end start"]);
   const x = useTransform(scrollYProgress, [0, 1], reduce ? ["-10%", "-10%"] : dir > 0 ? ["-30%", "0%"] : ["0%", "-30%"]);
   return (
     <div ref={ref} className={cn("relative overflow-hidden border-b-2 border-ink py-14 md:py-20", className)}>

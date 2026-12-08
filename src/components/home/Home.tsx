@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useRef } from "react";
 import heroLowrider from "@/assets/hero-lowrider.png.asset.json";
 import lionsDen from "@/assets/lions-den-podcast.jpg.asset.json";
@@ -9,7 +9,7 @@ import { featuredAlbum, products, site } from "@/lib/site-data";
 import { archiveReleases } from "@/lib/music-catalog";
 import { usePlayer } from "@/lib/player";
 import { formatPrice } from "@/lib/format";
-import { Arrow, PlayGlyph, Sticker, container, enter, reveal } from "@/components/kk/primitives";
+import { Arrow, PlayGlyph, Sticker, container, enter, reveal, useScrollProgress } from "@/components/kk/primitives";
 import { CrateDig, ListeningStation, singleTracks, type CaseItem } from "@/components/kk/music";
 import { cn } from "@/lib/utils";
 
@@ -57,7 +57,7 @@ function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const player = usePlayer();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scrollYProgress = useScrollProgress(ref, ["start start", "end start"]);
   const posterY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "14%"]);
   const posterScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 1.06]);
   const capY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-22%"]);
@@ -151,7 +151,7 @@ const TICKER = [
 function Ticker() {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const scrollYProgress = useScrollProgress(ref, ["start end", "end start"]);
   const x = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-30%"]);
   const run = [...TICKER, ...TICKER, ...TICKER];
   return (
@@ -171,7 +171,7 @@ function Ticker() {
 function LinerNotes() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const scrollYProgress = useScrollProgress(ref, ["start end", "end start"]);
   const photoY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["8%", "-8%"]);
   const yearX = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-6%", "6%"]);
 

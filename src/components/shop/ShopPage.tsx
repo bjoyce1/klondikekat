@@ -1,11 +1,55 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { productCategories, products, site, type Product } from "@/lib/site-data";
-import { collectionCopy, collectionProducts, isOnSale, type ShopCategory } from "@/lib/shop-catalog";
+import { useMemo, useState } from "react";
+import { products, site, type Product } from "@/lib/site-data";
+import { collectionProducts, collections, isOnSale, productContext, type ShopCategory } from "@/lib/shop-catalog";
 import { formatPrice } from "@/lib/format";
-import { Arrow, container, enter, reveal } from "@/components/kk/primitives";
+import { Arrow, ExternalArrow, container, enter, reveal } from "@/components/kk/primitives";
 import { cn } from "@/lib/utils";
+
+/* ---------------------------------------------------------------- helpers */
+
+const LABEL: Record<ShopCategory, string> = {
+  All: "Everything",
+  Albums: "Records",
+  Merch: "Merch",
+  Tickets: "Tickets",
+  Production: "Production",
+};
+
+/** The face of each department in the hero index. */
+const LEAD: Record<ShopCategory, string> = {
+  All: "signature-hoodie",
+  Albums: "the-lyrical-lion-cd",
+  Merch: "signature-hoodie",
+  Tickets: "concert-ticket",
+  Production: "beats-for-days",
+};
+
+/** Two big tiles in the default "Everything" view; with them the 4-column grid closes evenly. */
+const FEATURED = new Set(["signature-hoodie", "diamond-dre"]);
+const PICK_NOTE: Record<string, string> = {
+  "signature-hoodie": "Kat's pick",
+  "diamond-dre": "CD, download or by the song",
+};
+
+const byHandle = (h: string) => products.find((p) => p.handle === h)!;
+
+export function shortTitle(p: Product) {
+  if (p.handle === "diamond-dre") return "Diamond Dre";
+  return p.title.replace(/\s+—\s+Physical CD$/, "");
+}
+
+function cardMeta(p: Product) {
+  if (p.options) {
+    const v = p.options.values;
+    return `Sizes ${v[0]}–${v[v.length - 1]}`;
+  }
+  return productContext(p).toLowerCase().replace(/ \/ /g, " · ");
+}
+
+type Sort = "featured" | "price-asc" | "price-desc";
+
+/* ------------------------------------------------------------------- page */
 
 export function ShopPage({
   category,
@@ -14,144 +58,314 @@ export function ShopPage({
   category: ShopCategory;
   onCategoryChange: (next: ShopCategory) => void;
 }) {
-  const items = collectionProducts(category);
-  const copy = category === "All" ? null : collectionCopy[category];
+  const [sort, setSort] = useState<Sort>("featured");
+  const items = useMemo(() => {
+    const list = [...collectionProducts(category)];
+    if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+    if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+    return list;
+  }, [category, sort]);
+  const showFeatures = category === "All" && sort === "featured";
+
   return (
     <>
-      <ShopHero />
-      <section id="shop-catalog" aria-labelledby="catalog-title" className="pegboard relative scroll-mt-20 py-16 md:py-24">
+      <ShopHero onPick={onCategoryChange} />
+
+      <section id="shop-catalog" aria-labelledby="catalog-title" className="relative scroll-mt-16 bg-wall pb-20 md:pb-28">
+        <h2 id="catalog-title" className="sr-only">
+          Products
+        </h2>
+
+        {/* sticky toolbar: departments, count, sort */}
+        <div className="sticky top-16 z-20 border-y-2 border-ink bg-wall">
+          <div className={cn(container, "flex items-center gap-4 py-3")}>
+            <div role="tablist" aria-label="Departments" className="-mx-1 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-1 py-1 [scrollbar-width:none]">
+              {(["All", ...collections] as ShopCategory[]).map((c) => {
+                const on = c === category;
+                const count = collectionProducts(c).length;
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    onClick={() => onCategoryChange(c)}
+                    className={cn(
+                      "display-wide flex min-h-11 shrink-0 items-center gap-2 px-4 text-[0.8125rem] transition-colors duration-200",
+                      on ? "bg-ink text-gold" : "text-ink hover:bg-ink/8",
+                    )}
+                  >
+                    {LABEL[c]}
+                    <span className={cn("tabular text-[0.6875rem]", on ? "text-on-booth-2" : "text-ink-3")}>{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <label className="hidden shrink-0 items-center gap-2 sm:flex">
+              <span className="display-wide text-[0.6875rem] text-ink-3">Sort</span>
+              <select
+                value={sort}
+                onChange={(e) => setSort(e.target.value as Sort)}
+                className="display-wide min-h-11 cursor-pointer appearance-none bg-paper bg-[linear-gradient(45deg,transparent_50%,currentColor_50%),linear-gradient(135deg,currentColor_50%,transparent_50%)] bg-[size:5px_5px,5px_5px] bg-[position:calc(100%-17px)_50%,calc(100%-12px)_50%] bg-no-repeat py-0 pr-9 pl-3 text-[0.75rem] text-ink ring-2 ring-ink ring-inset"
+              >
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price, low to high</option>
+                <option value="price-desc">Price, high to low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
         <div className={container}>
-          <h2 id="catalog-title" className="sr-only">
-            Products
-          </h2>
-          <div role="tablist" aria-label="Departments" className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:flex-wrap sm:px-0">
-            {productCategories.map((c) => {
-              const on = c === category;
+          <p aria-live="polite" className="display-wide mt-8 flex items-baseline justify-between gap-4 text-[0.75rem] text-ink-3">
+            <span>
+              {items.length} {items.length === 1 ? "item" : "items"}
+              {category !== "All" && <> in {LABEL[category]}</>}
+            </span>
+            <span className="hidden sm:inline">Checkout on klondikekat.com</span>
+          </p>
+
+          <ul
+            key={`${category}-${sort}`}
+            className={cn(
+              "mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:gap-x-8 lg:gap-y-14",
+              // small departments get bigger cards instead of an empty fourth column
+              items.length <= 3 ? "lg:grid-cols-3" : "lg:grid-cols-4",
+              showFeatures && "grid-flow-dense",
+            )}
+          >
+            {(showFeatures ? featuredOrder(items) : items).map((p, i) => {
+              const big = showFeatures && FEATURED.has(p.handle);
               return (
-                <button
-                  key={c}
-                  type="button"
-                  role="tab"
-                  aria-selected={on}
-                  onClick={() => onCategoryChange(c)}
-                  className={cn(
-                    "display shrink-0 px-4 pt-2.5 pb-1.5 text-[2rem] transition-[transform,background-color,box-shadow] duration-300 ease-[var(--ease-out-quart)]",
-                    on
-                      ? "-rotate-2 bg-gold text-ink shadow-[var(--shadow-pin)]"
-                      : "bg-paper text-ink ring-2 ring-ink/80 ring-inset hover:-rotate-1 hover:bg-gold/60",
-                  )}
-                >
-                  {c === "All" ? "Everything" : c}
-                </button>
+                <li key={p.handle} {...reveal("up", (i % 4) * 70)} className={cn(big && "col-span-2 lg:row-span-2")}>
+                  <ProductCard product={p} big={big} priority={i < 4} />
+                </li>
               );
             })}
-          </div>
-          <p aria-live="polite" className="mt-6 max-w-xl text-ink-2">
-            {copy ? copy.note : `${products.length} items on the wall. Checkout happens on the official store.`}
-          </p>
-          <ul key={category} className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {items.map((p, i) => (
-              <li key={p.handle} {...reveal("pin", (i % 4) * 90)}>
-                <ProductTile product={p} />
-              </li>
-            ))}
           </ul>
         </div>
       </section>
-      <section className="booth py-14">
-        <div className={cn(container, "flex flex-col gap-5 md:flex-row md:items-center md:justify-between")}>
-          <p className="display text-[clamp(2.25rem,4vw,3.25rem)] text-on-booth">Checkout at the official store</p>
-          <p className="max-w-md text-on-booth-2">
-            Every buy button opens{" "}
-            <a href={site.legacyStore} target="_blank" rel="noopener noreferrer" className="text-gold underline underline-offset-4">
-              klondikekat.com
-            </a>{" "}
-            in a new tab, where you pick sizes and pay.
-          </p>
-        </div>
-      </section>
+
+      <HowItWorks />
     </>
   );
 }
 
-function ShopHero() {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const signY = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "40%"]);
-  const signR = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -3]);
-  const hoodie = products.find((p) => p.handle === "signature-hoodie")!;
-  const cap = products.find((p) => p.handle === "limited-edition-cap")!;
-  const cd = products.find((p) => p.handle === "the-lyrical-lion-cd")!;
+/** Hoodie top-left, Diamond Dre bottom-right: a 4-wide dense grid then closes into four full rows. */
+function featuredOrder(list: Product[]) {
+  const hoodie = list.find((p) => p.handle === "signature-hoodie");
+  const dre = list.find((p) => p.handle === "diamond-dre");
+  const rest = list.filter((p) => !FEATURED.has(p.handle));
+  const merch = rest.filter((p) => p.category === "Merch");
+  const other = rest.filter((p) => p.category !== "Merch");
+  return [hoodie, ...merch, ...other.slice(0, 4), dre, ...other.slice(4)].filter(Boolean) as Product[];
+}
+
+/* ------------------------------------------------------------------- hero */
+
+function ShopHero({ onPick }: { onPick: (c: ShopCategory) => void }) {
+  const [hover, setHover] = useState<ShopCategory>("All");
+  const lead = byHandle(LEAD[hover]);
 
   return (
-    <section ref={ref} aria-labelledby="shop-title" className="pegboard relative overflow-hidden">
-      <div className={cn(container, "relative grid min-h-[calc(100svh-4rem)] items-center gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]")}>
-        <motion.div style={{ y: signY, rotate: signR }} className="relative z-10 origin-top">
-          {/* hanging aisle sign */}
-          <span aria-hidden="true" className="absolute -top-14 left-10 h-14 w-0.5 bg-ink/70" />
-          <span aria-hidden="true" className="absolute -top-14 right-10 h-14 w-0.5 bg-ink/70" />
-          <div className="booth p-7 shadow-[var(--shadow-lift)] sm:p-10">
-            <h1 id="shop-title" className="text-[clamp(4.5rem,11vw,10rem)] text-gold">
-              The shop
-            </h1>
-            <p className="mt-4 max-w-[40ch] text-lg text-on-booth">
-              CDs, the signature hoodie, tees, caps, beat packs and show tickets. Straight from Kat.
-            </p>
-            <a href="#shop-catalog" className="btn btn-gold mt-7">
-              Shop the wall <Arrow className="rotate-90" />
-            </a>
-          </div>
-        </motion.div>
-        <div aria-hidden="true" className="relative mx-auto h-[26rem] w-full max-w-xl sm:h-[34rem]">
-          {[
-            { p: hoodie, cls: "left-[4%] top-[2%] w-[58%] rotate-[-3deg]", d: 0 },
-            { p: cd, cls: "right-[2%] top-[18%] w-[42%] rotate-[4deg]", d: 140 },
-            { p: cap, cls: "left-[26%] bottom-[0%] w-[44%] rotate-[2deg]", d: 280 },
-          ].map(({ p, cls, d }) => (
-            <div key={p.handle} {...enter("pin", d)} className={cn("absolute bg-paper p-3 pt-6 shadow-[var(--shadow-lift)]", cls)}>
-              <span className="pin -top-1 left-1/2 -translate-x-1/2" />
-              <img src={p.image} alt="" className="aspect-square w-full object-cover" />
-              <span className="sticker tabular absolute -right-3 -bottom-3 rotate-[-6deg] bg-red px-2.5 pt-1.5 pb-1 text-2xl text-white">
-                {formatPrice(p.price)}
-              </span>
+    <section aria-labelledby="shop-title" className="pegboard relative overflow-hidden">
+      <div className={cn(container, "grid gap-10 py-12 md:py-16 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-16")}>
+        <div>
+          <h1 id="shop-title" {...enter("up")} className="text-[clamp(4.75rem,12vw,11rem)] leading-[0.8]">
+            The shop
+          </h1>
+          <p {...enter("up", 120)} className="mt-5 max-w-[46ch] text-lg text-ink-2">
+            Official Klondike Kat goods. Records on CD, the signature hoodie, tees, caps, beat packs and show tickets, straight from Kat.
+          </p>
+
+          {/* department index: hover previews, click filters */}
+          <ol {...enter("up", 220)} aria-label="Shop by department" className="mt-10 border-t-2 border-ink" onMouseLeave={() => setHover("All")}>
+            {collections.map((c, i) => {
+              const n = collectionProducts(c).length;
+              const on = hover === c;
+              return (
+                <li key={c} className="border-b-2 border-ink">
+                  <button
+                    type="button"
+                    onClick={() => onPick(c)}
+                    onMouseEnter={() => setHover(c)}
+                    onFocus={() => setHover(c)}
+                    onBlur={() => setHover("All")}
+                    className="group grid w-full grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-3 py-3 text-left sm:grid-cols-[3.5rem_minmax(0,1fr)_auto] sm:py-4"
+                  >
+                    <span className="tabular display-wide text-xs text-ink-3">{String(i + 1).padStart(2, "0")}</span>
+                    <span
+                      className={cn(
+                        "display text-[clamp(2.5rem,5.2vw,4.75rem)] leading-[0.85] transition-[transform,color] duration-500 ease-[var(--ease-out-expo)]",
+                        on ? "translate-x-3 text-ink" : "text-ink/80",
+                      )}
+                    >
+                      {LABEL[c]}
+                    </span>
+                    <span className="flex items-center gap-3">
+                      <span className="tabular display-wide text-xs text-ink-3">
+                        {n} {n === 1 ? "item" : "items"}
+                      </span>
+                      <span
+                        className={cn(
+                          "grid size-10 place-items-center transition-[background-color,color] duration-300",
+                          on ? "bg-gold text-ink" : "text-ink",
+                        )}
+                      >
+                        <Arrow className="rotate-90" />
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+
+        {/* the stage: whichever department you're pointing at */}
+        <div {...enter("pin", 150)} className="relative mx-auto w-full max-w-[34rem] max-lg:max-w-sm">
+          <div className="relative bg-paper p-3 shadow-[var(--shadow-lift)] sm:p-4">
+            <span className="pin -top-1.5 left-1/2 -translate-x-1/2" />
+            <div className="relative aspect-square overflow-hidden bg-wall-2">
+              {collections.map((c) => {
+                const p = byHandle(LEAD[c]);
+                const shown = hover === c || (hover === "All" && c === "Merch");
+                return (
+                  <img
+                    key={c}
+                    src={p.image}
+                    alt=""
+                    fetchPriority={c === "Merch" ? "high" : "auto"}
+                    loading={c === "Merch" ? "eager" : "lazy"}
+                    className={cn(
+                      "absolute inset-0 size-full object-cover transition-[opacity,transform] duration-700 ease-[var(--ease-out-expo)]",
+                      shown ? "scale-100 opacity-100" : "scale-[1.06] opacity-0",
+                    )}
+                  />
+                );
+              })}
             </div>
-          ))}
+            <Link to="/shop/$handle" params={{ handle: lead.handle }} className="group mt-3 flex items-end justify-between gap-4 sm:mt-4">
+              <span className="min-w-0">
+                <span className="hand block text-lg text-ink-2">{hover === "All" ? "Kat's pick" : `${LABEL[hover]} on the wall`}</span>
+                <span className="display block text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[0.9] text-ink">{shortTitle(lead)}</span>
+              </span>
+              <span className="flex shrink-0 items-center gap-3">
+                <span className="display tabular text-[1.75rem] leading-none text-ink">{formatPrice(lead.price)}</span>
+                <span className="grid size-11 place-items-center bg-ink text-gold transition-transform duration-300 group-hover:translate-x-1">
+                  <Arrow />
+                </span>
+              </span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-export function ProductTile({ product: p }: { product: Product }) {
+/* ------------------------------------------------------------------- card */
+
+export function ProductCard({ product: p, big = false, priority = false }: { product: Product; big?: boolean; priority?: boolean }) {
   const sale = isOnSale(p.price, p.compareAt);
+  const from = p.handle === "diamond-dre";
+  const note = big ? PICK_NOTE[p.handle] : undefined;
   return (
-    <Link
-      to="/shop/$handle"
-      params={{ handle: p.handle }}
-      className="group relative block origin-top transition-transform duration-500 ease-[var(--ease-out-expo)] hover:rotate-[1.2deg]"
-    >
-      <span className="pin top-2 left-1/2 -translate-x-1/2" />
-      <span className="block bg-paper p-4 pt-8 shadow-[var(--shadow-pin)] transition-shadow duration-500 group-hover:shadow-[var(--shadow-lift)]">
-        <span className="relative block overflow-hidden">
-          <img
-            src={p.image}
-            alt=""
-            loading="lazy"
-            className="aspect-square w-full object-cover transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]"
-          />
-          {sale && (
-            <span className="sticker absolute top-2 left-2 size-16 -rotate-12 rounded-full bg-red text-base text-white">Sale</span>
-          )}
+    <Link to="/shop/$handle" params={{ handle: p.handle }} className="group flex h-full flex-col">
+      <span
+        className={cn(
+          "relative block overflow-hidden bg-paper shadow-[0_0_0_1px_rgb(14_13_11/0.1)] transition-shadow duration-500 group-hover:shadow-[var(--shadow-lift)]",
+          big ? "aspect-square lg:aspect-auto lg:min-h-0 lg:flex-1" : "aspect-square",
+        )}
+      >
+        <img
+          src={p.image}
+          alt=""
+          loading={priority ? "eager" : "lazy"}
+          className="absolute inset-0 size-full object-cover transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
+        />
+        <span className="absolute top-3 left-3 flex flex-col items-start gap-2">
+          {sale && <span className="display-wide bg-red px-2.5 py-1 text-[0.6875rem] text-white">Sale</span>}
+          {note && <span className="hand -rotate-2 bg-gold px-3 pt-1 pb-0.5 text-lg text-ink shadow-[var(--shadow-pin)] sm:text-xl">{note}</span>}
         </span>
-        <span className="display-wide mt-4 block text-[0.6875rem] text-ink-3">{p.category}</span>
-        <span className="mt-1 flex items-end justify-between gap-4">
-          <span className="display text-[1.875rem] leading-[0.9] text-ink">{p.title}</span>
-          <span className="sticker tabular shrink-0 rotate-[-4deg] bg-red px-2.5 pt-1.5 pb-1 text-2xl text-white">
-            {p.handle === "diamond-dre" ? `from ${formatPrice(p.price)}` : formatPrice(p.price)}
+
+        {/* hover bar: sizes for apparel, otherwise a plain prompt */}
+        <span className="absolute inset-x-0 bottom-0 hidden translate-y-full items-center justify-between gap-3 bg-ink px-4 py-3 text-on-booth transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:translate-y-0 group-focus-visible:translate-y-0 md:flex">
+          {p.options ? (
+            <span className="flex flex-wrap gap-1.5">
+              {p.options.values.map((v) => (
+                <span key={v} className="display-wide grid min-w-8 place-items-center px-1.5 py-1 text-[0.6875rem] ring-1 ring-on-booth/40 ring-inset">
+                  {v}
+                </span>
+              ))}
+            </span>
+          ) : (
+            <span className="display-wide text-[0.75rem]">{from ? "Pick a format" : "View item"}</span>
+          )}
+          <span className="text-gold">
+            <Arrow />
           </span>
         </span>
       </span>
+
+      <span className={cn("mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1", big && "lg:mt-5")}>
+        <span className={cn("display leading-[0.92] text-ink", big ? "text-[clamp(1.75rem,3vw,3rem)]" : "text-[clamp(1.25rem,1.9vw,1.75rem)]")}>
+          {shortTitle(p)}
+        </span>
+        <span className="text-right">
+          <span
+            className={cn(
+              "display tabular block leading-none",
+              sale ? "text-red" : "text-ink",
+              big ? "text-[clamp(1.5rem,2.4vw,2.25rem)]" : "text-[clamp(1.125rem,1.6vw,1.5rem)]",
+            )}
+          >
+            {from && <span className="display-wide mr-1 align-middle text-[0.6875rem] text-ink-3">from</span>}
+            {formatPrice(p.price)}
+          </span>
+          {sale && p.compareAt && <span className="tabular block text-xs text-ink-3 line-through">{formatPrice(p.compareAt)}</span>}
+        </span>
+        <span className="display-wide col-span-2 text-[0.6875rem] text-ink-3">{cardMeta(p)}</span>
+      </span>
     </Link>
+  );
+}
+
+/** Kept for existing imports. */
+export const ProductTile = ProductCard;
+
+/* ------------------------------------------------------------ how it works */
+
+function HowItWorks() {
+  const steps = [
+    { n: "01", title: "Pick it here", body: "Browse the wall, check sizes and formats, and preview the music before you buy." },
+    { n: "02", title: "Check out there", body: "Every buy button opens the official store at klondikekat.com in a new tab." },
+    { n: "03", title: "Straight from Kat", body: "Official Klondike Kat goods, sold by Kat's own store." },
+  ];
+  return (
+    <section aria-labelledby="how-title" className="booth py-16 md:py-24">
+      <div className={container}>
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <h2 id="how-title" {...reveal("up")} className="text-[clamp(2.75rem,6vw,5rem)] text-on-booth">
+            How buying works
+          </h2>
+          <a {...reveal("up", 100)} href={site.legacyStore} target="_blank" rel="noopener noreferrer" className="btn btn-line-booth self-start md:self-auto">
+            Open klondikekat.com <ExternalArrow />
+          </a>
+        </div>
+        <ol className="mt-12 grid gap-px bg-on-booth/15 md:grid-cols-3">
+          {steps.map((s, i) => (
+            <li key={s.n} {...reveal("up", i * 100)} className="bg-booth p-6 md:p-8">
+              <span className="tabular display-wide text-xs text-gold">{s.n}</span>
+              <p className="display mt-4 text-[2.25rem] leading-[0.9] text-on-booth">{s.title}</p>
+              <p className="mt-3 max-w-[34ch] text-on-booth-2">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+        <Link to="/music" hash="listen" className="link-draw display-wide mt-10 inline-flex items-center gap-2 text-sm text-gold">
+          Hear the singles before you buy <Arrow />
+        </Link>
+      </div>
+    </section>
   );
 }

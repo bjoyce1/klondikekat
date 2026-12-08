@@ -1,43 +1,71 @@
+import { useReducedMotion, useScroll, useSpring } from "motion/react";
+import type { RefObject } from "react";
 import { useEffect, type CSSProperties, type ReactNode } from "react";
 import { useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
-/** Watches every [data-reveal] element and marks it shown once it enters. Re-scans on route change. */
+/** React has attached to this server-rendered node (hydration reached it). */
+const isHydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
+
+/**
+ * Watches every [data-reveal] element and marks it shown once it enters. Re-scans on route change.
+ * An element is only marked after React has hydrated it (lazy route chunks can hydrate after this
+ * root component), so the attribute never races hydration; after 4s it is marked regardless.
+ */
 export function RevealObserver() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => {
     document.documentElement.classList.add("reveal-ready");
+    const started = performance.now();
+    const pending = new Set<Element>();
+    let raf = 0;
+    const flush = () => {
+      raf = 0;
+      const list = [...pending];
+      pending.clear();
+      list.forEach(show);
+    };
+    function show(el: Element) {
+      if (!el.isConnected) return;
+      if (isHydrated(el) || performance.now() - started > 4000) {
+        el.setAttribute("data-shown", "");
+        return;
+      }
+      pending.add(el);
+      if (!raf) raf = requestAnimationFrame(flush);
+    }
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-shown])"));
+    const scan = () => Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-shown])"));
     if (reduce || !("IntersectionObserver" in window)) {
-      items.forEach((el) => el.setAttribute("data-shown", ""));
-      return;
+      scan().forEach(show);
+      return () => cancelAnimationFrame(raf);
     }
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.setAttribute("data-shown", "");
             io.unobserve(entry.target);
+            show(entry.target);
           }
         }
       },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
-    items.forEach((el) => io.observe(el));
-    // Late-mounting content (filters, opened cases) gets picked up too.
-    const mo = new MutationObserver(() => {
-      document
-        .querySelectorAll<HTMLElement>("[data-reveal]:not([data-shown]):not([data-watch])")
-        .forEach((el) => {
-          el.setAttribute("data-watch", "");
-          io.observe(el);
-        });
-    });
+    const watched = new WeakSet<Element>();
+    const watch = (el: Element) => {
+      if (watched.has(el)) return;
+      watched.add(el);
+      io.observe(el);
+    };
+    scan().forEach(watch);
+    // Late-mounting content (filters, opened cases, lazy routes) gets picked up too.
+    const mo = new MutationObserver(() => scan().forEach(watch));
     mo.observe(document.body, { childList: true, subtree: true });
     return () => {
       io.disconnect();
       mo.disconnect();
+      cancelAnimationFrame(raf);
     };
   }, [path]);
   return null;
@@ -194,3 +222,17 @@ export function Wall({
 }
 
 export const container = "mx-auto w-full max-w-[90rem] px-4 sm:px-8 lg:px-12";
+
+type ScrollOffset = NonNullable<NonNullable<Parameters<typeof useScroll>[0]>["offset"]>;
+
+/**
+ * Scroll progress through a critically damped spring (zeta ~1, settles in ~0.2s, no overshoot),
+ * so wheel and trackpad steps glide instead of jumping. Raw progress under reduced motion.
+ */
+export const SCROLL_SPRING = { stiffness: 220, damping: 20, mass: 0.4, restDelta: 0.0001 } as const;
+export function useScrollProgress(target: RefObject<HTMLElement | null>, offset: ScrollOffset) {
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target, offset });
+  const smooth = useSpring(scrollYProgress, SCROLL_SPRING);
+  return reduce ? scrollYProgress : smooth;
+}

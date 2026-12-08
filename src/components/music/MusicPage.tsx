@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useRef } from "react";
 import { diamondDre, featuredAlbum, newSingles, releases } from "@/lib/site-data";
 import { streamingDestinations } from "@/lib/music-catalog";
 import { usePlayer } from "@/lib/player";
 import { formatPrice } from "@/lib/format";
-import { Arrow, ExternalArrow, PlayGlyph, Sticker, container, enter, reveal } from "@/components/kk/primitives";
+import { Arrow, ExternalArrow, PlayGlyph, Sticker, container, enter, reveal, useScrollProgress } from "@/components/kk/primitives";
 import { CrateDig, ListeningStation, singleTracks } from "@/components/kk/music";
 import { crateItems } from "@/components/home/Home";
 import { cn } from "@/lib/utils";
@@ -35,7 +35,7 @@ function CoverWall() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const player = usePlayer();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scrollYProgress = useScrollProgress(ref, ["start start", "end start"]);
   const up = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["0%", "-28%"]);
   const down = useTransform(scrollYProgress, [0, 1], reduce ? ["-14%", "-14%"] : ["-14%", "8%"]);
   const cols = [0, 1, 2, 3, 4, 5].map((c) => covers.filter((_, i) => i % 6 === c).concat(covers.filter((_, i) => (i + c) % 5 === 0)).slice(0, 5));

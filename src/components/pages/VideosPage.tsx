@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useRef, useState } from "react";
 import { images, videos } from "@/lib/site-data";
 import { usePlayer } from "@/lib/player";
-import { Arrow, PlayGlyph, container, enter, reveal } from "@/components/kk/primitives";
+import { Arrow, PlayGlyph, container, enter, reveal, useScrollProgress } from "@/components/kk/primitives";
 import { cn } from "@/lib/utils";
 
 export function VideosPage() {
@@ -12,7 +12,7 @@ export function VideosPage() {
   const [started, setStarted] = useState(false);
   const reduce = useReducedMotion();
   const player = usePlayer();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const scrollYProgress = useScrollProgress(ref, ["start start", "end start"]);
   const tvScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1, 0.92]);
   const glow = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
   const v = videos[0]!;

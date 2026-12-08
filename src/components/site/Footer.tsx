@@ -1,17 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useRef } from "react";
 import { site } from "@/lib/site-data";
 import { streamingDestinations } from "@/lib/music-catalog";
-import { ExternalArrow } from "@/components/kk/primitives";
+import { ExternalArrow, useScrollProgress } from "@/components/kk/primitives";
 import { NAV } from "./Header";
 
 export function Footer() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const scrollYProgress = useScrollProgress(ref, ["start end", "end end"]);
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["55%", "0%"]);
-  const letter = useTransform(scrollYProgress, [0, 1], reduce ? ["-0.01em", "-0.01em"] : ["0.12em", "-0.01em"]);
 
   return (
     <footer ref={ref} className="booth relative overflow-hidden border-t-4 border-gold">
@@ -66,7 +65,7 @@ export function Footer() {
 
       <div aria-hidden="true" className="relative -mb-[0.12em] select-none overflow-hidden px-2">
         <motion.p
-          style={{ y, letterSpacing: letter }}
+          style={{ y }}
           className="display text-center text-[19.5vw] leading-[0.78] whitespace-nowrap text-gold"
         >
           Klondike Kat

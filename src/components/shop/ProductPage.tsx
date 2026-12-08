@@ -4,7 +4,7 @@ import { diamondDre, products, type Product } from "@/lib/site-data";
 import { isOnSale, productContext } from "@/lib/shop-catalog";
 import { formatPrice } from "@/lib/format";
 import { Arrow, ExternalArrow, container, enter, reveal } from "@/components/kk/primitives";
-import { ProductTile } from "./ShopPage";
+import { ProductCard, shortTitle } from "./ShopPage";
 import { cn } from "@/lib/utils";
 
 function Crumbs({ title, category }: { title: string; category: Product["category"] }) {
@@ -19,7 +19,7 @@ function Crumbs({ title, category }: { title: string; category: Product["categor
         <li aria-hidden="true">/</li>
         <li>
           <Link to="/shop" search={{ category: category === "Singles" ? "All" : category }} className="link-draw hover:text-ink">
-            {category}
+            {category === "Albums" ? "Records" : category}
           </Link>
         </li>
         <li aria-hidden="true">/</li>
@@ -42,27 +42,54 @@ function CheckoutNote({ sizes }: { sizes?: boolean }) {
 
 function Stage({ product, caption }: { product: Product; caption: string }) {
   return (
-    <figure {...enter("pin")} className="relative bg-paper p-4 pt-9 shadow-[var(--shadow-lift)] lg:sticky lg:top-24">
-      <span className="pin top-3 left-1/2 -translate-x-1/2" />
-      <img src={product.image} alt={product.title} className="aspect-square w-full object-cover" />
-      <figcaption className="hand mt-3 text-lg text-ink-2">{caption}</figcaption>
+    <figure {...enter("up")} className="relative lg:sticky lg:top-24">
+      <div className="overflow-hidden bg-paper shadow-[0_0_0_1px_rgb(14_13_11/0.1),var(--shadow-pin)]">
+        <img src={product.image} alt={product.title} className="aspect-square w-full object-cover" />
+      </div>
+      <figcaption className="display-wide mt-3 text-[0.6875rem] text-ink-3">{caption}</figcaption>
     </figure>
   );
 }
 
+const TYPE: Record<Product["category"], string> = {
+  Singles: "Digital single",
+  Albums: "Record",
+  Merch: "Official merch",
+  Tickets: "Event entry",
+  Production: "Beat pack",
+};
+
+function Details({ product }: { product: Product }) {
+  const rows: [string, string][] = [
+    ["Type", TYPE[product.category]],
+    ["Details", product.options ? `Sizes ${product.options.values.join(", ")}` : productContext(product).toLowerCase().split(" / ").join(" · ")],
+    ["Checkout", "on klondikekat.com, in a new tab"],
+  ];
+  return (
+    <dl className="mt-10 border-t-2 border-ink">
+      {rows.map(([k, v]) => (
+        <div key={k} className="grid grid-cols-[7rem_minmax(0,1fr)] gap-4 border-b border-ink/15 py-3">
+          <dt className="display-wide pt-0.5 text-[0.6875rem] text-ink-3">{k}</dt>
+          <dd className="text-ink first-letter:uppercase">{v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function Related({ product }: { product: Product }) {
-  const related = products.filter((p) => p.handle !== product.handle && p.category === product.category).slice(0, 3);
-  const fill = related.length < 3 ? products.filter((p) => p.handle !== product.handle && !related.includes(p)).slice(0, 3 - related.length) : [];
+  const related = products.filter((p) => p.handle !== product.handle && p.category === product.category).slice(0, 4);
+  const fill = related.length < 4 ? products.filter((p) => p.handle !== product.handle && !related.includes(p)).slice(0, 4 - related.length) : [];
   return (
     <section aria-labelledby="related-title" className="bg-wall-2 py-16 md:py-24">
       <div className={container}>
         <h2 id="related-title" {...reveal("pin")} className="header-card bg-gold text-[clamp(2.5rem,5vw,4rem)] text-ink">
           Also on the wall
         </h2>
-        <ul className="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-8">
           {[...related, ...fill].map((p, i) => (
             <li key={p.handle} {...reveal("pin", i * 100)}>
-              <ProductTile product={p} />
+              <ProductCard product={p} />
             </li>
           ))}
         </ul>
@@ -78,13 +105,14 @@ export function ProductPage({ product }: { product: Product }) {
     <>
       <section className="pegboard py-10 md:py-16">
         <div className={cn(container, "grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16")}>
-          <div className="lg:order-2">
+          <div className="order-2">
             <Crumbs title={product.title} category={product.category} />
-            <h1 className="mt-6 text-[clamp(3.5rem,7vw,6.5rem)]">{product.title}</h1>
-            <div className="mt-6 flex items-center gap-4">
-              <span className="sticker tabular rotate-[-4deg] bg-red px-3 pt-2 pb-1.5 text-4xl text-white">{formatPrice(product.price)}</span>
-              {sale && product.compareAt && <span className="text-lg text-ink-3 line-through">{formatPrice(product.compareAt)}</span>}
-            </div>
+            <h1 className="mt-6 text-[clamp(3.5rem,7vw,6.5rem)]">{shortTitle(product)}</h1>
+            <p className="mt-5 flex items-baseline gap-3">
+              <span className={cn("display tabular text-[2.75rem] leading-none", sale ? "text-red" : "text-ink")}>{formatPrice(product.price)}</span>
+              {sale && product.compareAt && <span className="tabular text-lg text-ink-3 line-through">{formatPrice(product.compareAt)}</span>}
+              {sale && <span className="display-wide bg-red px-2.5 py-1 text-[0.6875rem] text-white">Sale</span>}
+            </p>
             <p className="mt-6 max-w-[52ch] text-lg text-ink-2">{product.blurb}</p>
             {product.options && (
               <fieldset className="mt-8">
@@ -108,12 +136,13 @@ export function ProductPage({ product }: { product: Product }) {
                 <p className="mt-3 text-sm text-ink-3">Your pick here is a reminder; you choose the final size at checkout.</p>
               </fieldset>
             )}
-            <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-8 min-h-14 w-full justify-between text-base sm:w-auto sm:min-w-80">
+            <a href={product.externalUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-8 min-h-15 w-full justify-between px-6 text-base">
               Buy{size ? ` · size ${size}` : ""} on the official store <ExternalArrow />
             </a>
             <CheckoutNote sizes={Boolean(product.options)} />
+            <Details product={product} />
           </div>
-          <div className="lg:order-1">
+          <div className="order-1">
             <Stage product={product} caption={productContext(product).toLowerCase()} />
           </div>
         </div>
@@ -137,7 +166,7 @@ export function DiamondDrePage() {
     <>
       <section className="pegboard py-10 md:py-16">
         <div className={cn(container, "grid gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:gap-16")}>
-          <div className="lg:order-2">
+          <div className="order-2">
             <Crumbs title="Diamond Dre" category="Albums" />
             <h1 className="mt-6 text-[clamp(3.5rem,7vw,6.5rem)]">Diamond Dre</h1>
             <p className="mt-6 max-w-[52ch] text-lg text-ink-2">{diamondDre.blurb}</p>
@@ -167,18 +196,18 @@ export function DiamondDrePage() {
             </fieldset>
             <div aria-live="polite">
               {format.id === "songs" ? (
-                <a href="#dre-tracks" className="btn btn-ink mt-6 min-h-14 w-full justify-between text-base sm:w-auto sm:min-w-80">
+                <a href="#dre-tracks" className="btn btn-ink mt-6 min-h-15 w-full justify-between px-6 text-base">
                   Choose a song <Arrow className="rotate-90" />
                 </a>
               ) : (
-                <a href={format.href} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-6 min-h-14 w-full justify-between text-base sm:w-auto sm:min-w-80">
+                <a href={format.href} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-6 min-h-15 w-full justify-between px-6 text-base">
                   Buy the {format.label.toLowerCase()} <ExternalArrow />
                 </a>
               )}
             </div>
             <CheckoutNote />
           </div>
-          <div className="lg:order-1">
+          <div className="order-1">
             <Stage product={product} caption="cd · download · single songs" />
           </div>
         </div>
