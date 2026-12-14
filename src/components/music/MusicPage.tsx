@@ -60,7 +60,7 @@ function CoverWall() {
       <div className="relative flex min-h-[calc(100svh-4rem)] items-end px-3 pt-[38vh] pb-6 sm:px-8 sm:pb-10 lg:items-center lg:px-12 lg:pt-0 lg:pb-0">
         <div
           {...enter("up", 150)}
-          className="relative w-full max-w-[44rem] bg-paper p-6 pt-12 shadow-[var(--shadow-lift)] sm:p-10 sm:pt-14"
+          className="relative w-full max-w-[44rem] bg-paper/80 p-6 pt-12 shadow-[var(--shadow-lift)] sm:p-10 sm:pt-14"
         >
           <span className="pin -top-1.5 left-8" />
           <span className="pin -top-1.5 right-8" />

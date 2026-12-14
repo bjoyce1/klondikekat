@@ -61,9 +61,9 @@
 }
 
 :root {
-  --wall: #f1efea;
-  --wall-2: #e4e0d7;
-  --paper: #fbfaf7;
+  --wall: #f5eddd;
+  --wall-2: #e9dfcc;
+  --paper: #fff7e8;
   --ink: #0e0d0b;
   --ink-2: #2b2824;
   --ink-3: #5c564e;
@@ -77,8 +77,9 @@
   --red-deep: #a8170f;
   /* red as text on booth black: #d7261e is ~3.9:1 there, this is ~5.8:1 */
   --red-on-booth: #ff4a3d;
-  --rule: #cfc9bd;
-  --hole: #c9c3b7;
+  --rule: #d3c7b1;
+  --hole: #cdbfa7;
+  --peg-highlight: rgb(255 247 232 / 0.65);
   --radius: 2px;
 
   --shadow-pin: 0 1px 1px rgb(14 13 11 / 0.12), 0 14px 28px -14px rgb(14 13 11 / 0.45);
@@ -186,7 +187,7 @@
   background-image: radial-gradient(
     circle at center,
     var(--hole) 0 2.1px,
-    rgb(255 255 255 / 0.65) 2.4px 2.9px,
+    var(--peg-highlight) 2.4px 2.9px,
     transparent 3.1px
   );
   background-size: 1.75rem 1.75rem;
