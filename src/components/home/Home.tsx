@@ -9,7 +9,7 @@ import { featuredAlbum, newSingles, products, site } from "@/lib/site-data";
 import { archiveReleases } from "@/lib/music-catalog";
 import { usePlayer } from "@/lib/player";
 import { formatPrice } from "@/lib/format";
-import { Arrow, PlayGlyph, Sticker, container, enter, reveal, useScrollProgress } from "@/components/kk/primitives";
+import { Arrow, PlayGlyph, container, enter, reveal, useScrollProgress } from "@/components/kk/primitives";
 import { CrateDig, ListeningStation, albumTracks, singleTracks, type CaseItem } from "@/components/kk/music";
 import { cn } from "@/lib/utils";
 
@@ -104,15 +104,6 @@ function Hero() {
             <span className="jewel-case">
               <img src={featuredAlbum.image} alt="Mob Manuscript album cover" loading="eager" />
             </span>
-            {albumTracks.length > 0 && (
-              <Sticker className="absolute -right-3 -bottom-3 size-14 rotate-[14deg] text-sm sm:-right-5 sm:-bottom-4 sm:size-24 sm:text-xl">
-                <>
-                  {albumTracks.length}
-                  <br />
-                  {albumTracks.length === 1 ? "track" : "tracks"}
-                </>
-              </Sticker>
-            )}
           </div>
           <div className="flex min-w-0 flex-col justify-center max-sm:contents">
             <h1 id="home-title" className="self-center text-[2.6rem] text-ink sm:text-[clamp(3.5rem,7.4vw,7.25rem)]">
