@@ -20,7 +20,6 @@ import artFlowrocious from "@/assets/Flowrocious.webp.asset.json";
 import artFoolish from "@/assets/Foolish.webp.asset.json";
 import artForever from "@/assets/Forever.webp.asset.json";
 import artGunSmoke from "@/assets/Gun_Smoke.webp.asset.json";
-import artHeavyweight from "@/assets/Heavyweight.webp.asset.json";
 
 import artOG from "@/assets/OG.webp.asset.json";
 import artRememberMe from "@/assets/Remember_Me.webp.asset.json";
@@ -32,7 +31,6 @@ import audioForever from "@/assets/Forever.mp3.asset.json";
 import audioOG from "@/assets/OG_feat._Flea_the_Boss_Dog.mp3.asset.json";
 import audioRememberMe from "@/assets/REMEMBER_ME_feat._Krino.mp3.asset.json";
 import audioTheTakeover from "@/assets/THE_TAKEOVER.mp3.asset.json";
-import audioHeavyweight from "@/assets/HEAVY_WEIGHT.mp3.asset.json";
 import audioFoolish from "@/assets/FOOLISH.mp3.asset.json";
 import audioFlowrocious from "@/assets/FLOWROCIOUS_feat_Joy_the_Explorer.mp3.asset.json";
 import audioGunSmoke from "@/assets/GUN_SMOKE.mp3.asset.json";
@@ -44,12 +42,18 @@ import coverTheLyricalLion from "@/assets/The_Lyrical_Lion.png.asset.json";
 import coverMobManuscript from "@/assets/mob-manuscript-cover.png.asset.json";
 
 export const site = {
-  name: "Klondike Kat",
+  name: "Klondike KAT",
   tagline: "The Lyrical Lion",
   city: "South Park, Houston, TX",
   bookingEmail: "klondikekatbooking@gmail.com",
   legacyStore: "https://www.klondikekat.com",
 };
+
+/** Official social profiles. Facebook goes here once its profile link is confirmed. */
+export const socials = [
+  { label: "Instagram", handle: "@klondikekat", url: "https://www.instagram.com/klondikekat/" },
+  { label: "TikTok", handle: "@klondikekatspc", url: "https://www.tiktok.com/@klondikekatspc" },
+] as const;
 
 export const images = {
   hero: heroPortrait.url,
@@ -127,7 +131,7 @@ export const productAliases: Record<string, string> = Object.fromEntries(
   ].map((h) => [h, diamondDre.handle]),
 );
 
-export const products: Product[] = [
+const catalog: Product[] = [
   {
     handle: diamondDre.handle,
     title: diamondDre.title,
@@ -143,7 +147,7 @@ export const products: Product[] = [
     price: 19.99,
     image: coverTheLyricalLion.url,
     category: "Albums",
-    blurb: "Physical CD of the 1993 debut EP. Home of the classic S.P.C. click record.",
+    blurb: "Physical CD of The Lyrical Lion EP. Home of the classic S.P.C. click record.",
     externalUrl: `${P}/the-lyrical-lion-cd`,
   },
   {
@@ -170,13 +174,13 @@ export const products: Product[] = [
     price: 40,
     image: merchHoodie.url,
     category: "Merch",
-    blurb: "Heavyweight hoodie with the Klondike Kat signature mark.",
+    blurb: "Heavyweight hoodie with the Klondike KAT signature mark.",
     externalUrl: `${P}/signature-hoodie`,
     options: { name: "Size", values: ["S", "M", "L", "XL", "2XL"] },
   },
   {
     handle: "klondike-kat-t-shirt",
-    title: "Klondike Kat T-Shirt",
+    title: "Klondike KAT T-Shirt",
     price: 20,
     image: merchTshirt.url,
     category: "Merch",
@@ -240,7 +244,7 @@ export const products: Product[] = [
     comingSoon: true,
     image: "/merch/incredible-lou-s10-tee.webp",
     category: "Merch",
-    blurb: "Incredible Lou’s S-10 under the Klondike Kat panther.",
+    blurb: "Incredible Lou’s S-10 under the Klondike KAT panther.",
     externalUrl: reserveUrl("Incredible Lou S-10 Tee"),
   },
   {
@@ -279,7 +283,7 @@ export const products: Product[] = [
     price: 50,
     image: ticket.url,
     category: "Tickets",
-    blurb: "General admission to a Klondike Kat live show.",
+    blurb: "General admission to a Klondike KAT live show.",
     externalUrl: `${P}/concert-ticket`,
   },
   {
@@ -297,19 +301,16 @@ export const products: Product[] = [
     price: 250,
     image: beats.url,
     category: "Production",
-    blurb: "Beat pack produced by Klondike Kat.",
+    blurb: "Beat pack produced by Klondike KAT.",
     externalUrl: `${P}/beats-for-days`,
   },
 ];
 
-export const productCategories = [
-  "All",
-  
-  "Albums",
-  "Merch",
-  "Tickets",
-  "Production",
-] as const;
+/** Ticket listings are held back until a real date, venue, price and refund policy are posted. */
+export const SHOW_TICKETS = false;
+export const products: Product[] = SHOW_TICKETS ? catalog : catalog.filter((p) => p.category !== "Tickets");
+
+export const productCategories = ["All", "Albums", "Merch", "Production"] as const;
 
 export type Release = {
   title: string;
@@ -332,10 +333,9 @@ export const releases: Release[] = [
   },
   {
     title: "The Lyrical Lion",
-    year: "1993",
     kind: "EP",
     image: coverTheLyricalLion.url,
-    note: "The debut. Home of the classic S.P.C. click record \u201cMurder Script.\u201d",
+    note: "Home of the classic S.P.C. click record \u201cMurder Script.\u201d",
     shopHandle: "the-lyrical-lion-cd",
     cdPrice: 19.99,
   },
@@ -344,12 +344,13 @@ export const releases: Release[] = [
     year: "1997",
     kind: "Album",
     image: coverMobbinMuzikMelodies.url,
-    note: "Released on Beatbox Records. Production from Icey Hott, Mo' Dangerous, Stro, Richard Johnson and Klondike Kat.",
+    note: "Released on Beatbox Records. Production from Icey Hott, Mo' Dangerous, Stro, Richard Johnson and Klondike KAT.",
     shopHandle: "mobbin-muzik-melodies-cd",
     cdPrice: 19.99,
   },
   {
     title: "Biography Of A Made Man",
+    year: "1999",
     kind: "Album",
     image: coverBiographyOfAMadeMan.url,
     note: "Another entry in a catalog spanning three decades of Houston underground rap.",
@@ -358,8 +359,33 @@ export const releases: Release[] = [
   },
 ];
 
+export type NewSingle = {
+  title: string;
+  image: string;
+  credit?: string;
+  audioUrl?: string;
+};
+
+/** The confirmed 12-song Mob Manuscript tracklist, in album order, each with its own single artwork. */
+export const newSingles: NewSingle[] = [
+  { title: "The Return", image: artTheReturn.url, audioUrl: audioTheReturn.url },
+  { title: "Forever", image: artForever.url, audioUrl: audioForever.url },
+  { title: "O.G.", image: artOG.url, credit: "feat. Flea of Street Military", audioUrl: audioOG.url },
+  { title: "H-Town Swangin\u2019", image: "/singles/h-town-swangin.webp", credit: "feat. Diamond Dre", audioUrl: "/audio/h-town-swangin.mp3" },
+  { title: "Gun Smoke", image: artGunSmoke.url, audioUrl: audioGunSmoke.url },
+  { title: "Flowrocious", image: artFlowrocious.url, credit: "feat. Joy the Explorer", audioUrl: audioFlowrocious.url },
+  { title: "Been Ballin", image: "/singles/been-ballin.webp", credit: "feat. Z-Ro & Sunday Renae", audioUrl: "/audio/been-ballin.mp3" },
+  { title: "We Shall Reign", image: artWeShallReign.url, credit: "feat. K-Rino", audioUrl: audioWeShallReign.url },
+  { title: "Foolish", image: artFoolish.url, audioUrl: audioFoolish.url },
+  { title: "Remember Me", image: artRememberMe.url, credit: "feat. K-Rino", audioUrl: audioRememberMe.url },
+  { title: "The Takeover", image: artTakeover.url, credit: "Big Boss Kill \u2019Em All vs BG Capone", audioUrl: audioTheTakeover.url },
+  { title: "Ride Like the Wind", image: artRideLikeTheWind.url, audioUrl: "/audio/ride-like-the-wind.mp3" },
+];
+
 export type AlbumTrack = {
   title: string;
+  /** The song's own single artwork, when it has one. */
+  image?: string | undefined;
   credit?: string | undefined;
   /** Set once the recording is uploaded; the row stays marked “Soon” until then. */
   audioUrl?: string | undefined;
@@ -369,9 +395,19 @@ export const featuredAlbum = {
   title: "Mob Manuscript",
   kind: "Album" as const,
   image: coverMobManuscript.url,
-  note: "The new full-length from Klondike Kat. Tracklist and audio drop here soon.",
+  year: "2026",
+  note: "The new full-length from Klondike KAT: twelve songs, with K-Rino, Z-Ro, Diamond Dre, Flea of Street Military, Joy the Explorer and Sunday Renae.",
   /** One entry per song, in order. A row gets its own preview as soon as audioUrl is set. */
-  tracks: [] as AlbumTrack[],
+  tracks: newSingles.map(({ title, image, credit, audioUrl }): AlbumTrack => ({ title, image, credit, audioUrl })),
+  credits: [
+    { role: "Mixed by", name: "K Water" },
+    { role: "Mixed at", name: "713 Mix House" },
+  ],
+  /** Set these when the store listings exist; until then the page offers reserve-by-email. */
+  formats: [
+    { label: "Physical mini-CD", url: undefined as string | undefined },
+    { label: "Full album download", url: undefined as string | undefined },
+  ],
 };
 
 export const singles = [
@@ -384,34 +420,20 @@ export const singles = [
   "Everything",
 ];
 
-export type NewSingle = {
-  title: string;
-  image: string;
-  credit?: string;
-  audioUrl?: string;
-};
 
-/** Track order follows the numbering in the artist’s singles folder. Heavyweight is not in that folder and stays last. */
-export const newSingles: NewSingle[] = [
-  { title: "THE RETURN", image: artTheReturn.url, audioUrl: audioTheReturn.url },
-  { title: "Forever", image: artForever.url, audioUrl: audioForever.url },
-  { title: "OG", image: artOG.url, credit: "Klondike Kat x Lil Flea", audioUrl: audioOG.url },
-  { title: "H-Town Swangin’", image: "/singles/h-town-swangin.webp", credit: "feat. Diamond Dre", audioUrl: "/audio/h-town-swangin.mp3" },
-  { title: "Gun Smoke", image: artGunSmoke.url, audioUrl: audioGunSmoke.url },
-  { title: "Flowrocious", image: artFlowrocious.url, credit: "feat. Joy, The MF Explorer", audioUrl: audioFlowrocious.url },
-  { title: "Been Ballin’", image: "/singles/been-ballin.webp", credit: "Klondike Kat x Z-Ro", audioUrl: "/audio/been-ballin.mp3" },
-  { title: "We Shall Reign", image: artWeShallReign.url, credit: "Klondike Kat feat. K-Rino", audioUrl: audioWeShallReign.url },
-  { title: "Foolish", image: artFoolish.url, credit: "Klondike KT", audioUrl: audioFoolish.url },
-  { title: "Remember Me", image: artRememberMe.url, credit: "Klondike Kat x K-Rino", audioUrl: audioRememberMe.url },
-  { title: "Takeover", image: artTakeover.url, credit: "Big Boss Kill 'Em All vs BG Capone", audioUrl: audioTheTakeover.url },
-  { title: "Ride Like The Wind", image: artRideLikeTheWind.url, audioUrl: "/audio/ride-like-the-wind.mp3" },
-  { title: "Heavyweight", image: artHeavyweight.url, audioUrl: audioHeavyweight.url },
-];
+/** Watch now: playable here. Coming soon: finished, not posted yet. In production: still being made. */
+export type VideoStatus = "watch" | "coming-soon" | "in-production";
+export const videoStatusLabel: Record<VideoStatus, string> = {
+  watch: "Watch now",
+  "coming-soon": "Coming soon",
+  "in-production": "In production",
+};
 
 export type VideoItem = {
   title: string;
   image: string;
   description: string;
+  status: VideoStatus;
   videoUrl?: string;
 };
 
@@ -420,7 +442,32 @@ export const videos: VideoItem[] = [
     title: "You Wrong — Main Edit",
     image: youWrongPoster.url,
     description: "The official main edit visual for \u201cYou Wrong.\u201d",
+    status: "watch",
     videoUrl: youWrongVideo.url,
+  },
+  {
+    title: "Gun Smoke",
+    image: artGunSmoke.url,
+    description: "The official video from Mob Manuscript. Finished and on the way.",
+    status: "coming-soon",
+  },
+  {
+    title: "We Shall Reign feat. K-Rino",
+    image: artWeShallReign.url,
+    description: "Filmed October 17 at the 31st anniversary of the Million Man March. Editing in progress.",
+    status: "in-production",
+  },
+  {
+    title: "Forever",
+    image: artForever.url,
+    description: "The footage is shot; the edit is underway.",
+    status: "in-production",
+  },
+  {
+    title: "The Takeover",
+    image: artTakeover.url,
+    description: "About halfway through production.",
+    status: "in-production",
   },
 ];
 
@@ -465,7 +512,7 @@ export type EventItem = {
 
 export const events: EventItem[] = [
   {
-    title: "Klondike Kat Live In Concert",
+    title: "Klondike KAT Live In Concert",
     detail:
       "Registration is open through the official event page. Dates and venue announced there.",
     url: "https://www.klondikekat.com/event-details-registration/klondike-kat-live-in-concert",
@@ -474,16 +521,16 @@ export const events: EventItem[] = [
 
 export const bio = {
   intro:
-    "Klondike Kat is a multi-talented artist from the neighborhood of South Park in Houston, TX. He's a genuine lyricist, a marvelous producer and an excellent singer. He has been in the business for over twenty years and is very well respected. He also holds membership in the legendary South Park Coalition as well as the infamous Killa Klan.",
+    "Klondike KAT is a multi-talented artist from the neighborhood of South Park in Houston, TX. He's a genuine lyricist, a marvelous producer and an excellent singer. He has been in the business for more than thirty years and is very well respected. He also holds membership in the legendary South Park Coalition as well as the infamous Killa Klan.",
   paragraphs: [
-    "He debuted in 1993 with the album \u201cThe Lyrical Lion.\u201d Mobbin' Muzik Melodies is his sophomore effort and it was released in 1997 on Beatbox Records. Production on the album is managed by Icey Hott of Street Military, Mo' Dangerous, Stro, Richard Johnson and Klondike Kat. The beats are assembled with twangy guitars, an ample amount of bass and forceful synths. The array of tracks are soundly mixed and they carry the album especially well.",
+    "He debuted in 1993 with the Hustler EP. Mobbin' Muzik Melodies is his sophomore effort and it was released in 1997 on Beatbox Records. Production on the album is managed by Icey Hott of Street Military, Mo' Dangerous, Stro, Richard Johnson and Klondike KAT. The beats are assembled with twangy guitars, an ample amount of bass and forceful synths. The array of tracks are soundly mixed and they carry the album especially well.",
     "Kat can deliver his rhymes with an approximate sense of ease. His style is unique and his verses flourish with broad subjects. He possesses a vivid vocabulary and leisurely displays it on every ballad. Along with that, he boldly sings most of the hooks and choruses. Guest appearances are made by members of the Killa Klan and the South Park Coalition, including Pharoah, Icey Hott, Lil' Flea, Burton Boyz, Fakkulty, K-Rino, Dope-E, Point Blank, Ganksta NIP, Ice Lord, PSK-13, A.C. Chill, Blunt, Jam, Big 20 and Felony.",
     "The album also contains two of the most notorious cuts that have ever graced a record. One is an eight minute long anthem of the superior Killa Klan known as \u201cLoc'ed Out Drop Top.\u201d The other is a nine minute long S.P.C. tribute, the next installment to the original \u201cMurder Script.\u201d",
-    "All in all the record can simply be justified as a melodic classic. Klondike Kat showcases his capability as a pure artist and he certainly provides the underground with a complete masterpiece.",
-    "Klondike Kat is one of the rap pioneers in H-Town and one of the rap legends in Houston. He joined the S.P.C. in 1992, but he was a well respected artist long before that. He is also a member of the Killa Klan alongside Street Military, The Fakkulty, Bam, G-Rapp and Z-Ro. Kat recently became the fourth member of the almighty Wreckless Klan and will be releasing two solo albums, \u201cThe Ultimate Underground\u201d and \u201cThe Takeover.\u201d",
+    "All in all the record can simply be justified as a melodic classic. Klondike KAT showcases his capability as a pure artist and he certainly provides the underground with a complete masterpiece.",
+    "Klondike KAT is one of the rap pioneers in H-Town and one of the rap legends in Houston. He joined the S.P.C. in 1992, but he was a well respected artist long before that. He is also a member of the Killa Klan alongside Street Military, The Fakkulty, Bam, G-Rapp and Z-Ro. Kat recently became the fourth member of the almighty Wreckless Klan and will be releasing two solo albums, \u201cThe Ultimate Underground\u201d and \u201cThe Takeover.\u201d",
   ],
   closing:
-    "With a passion for music that transcends unlimited boundaries, Klondike Kat is on a mission to share his unique sounds with the world. Associated with pioneer underground hip-hop groups Street Military and the South Park Coalition, and having worked with DJ Screw, he continues to showcase his skills as a solo artist.",
+    "With a passion for music that transcends unlimited boundaries, Klondike KAT is on a mission to share his unique sounds with the world. Associated with pioneer underground hip-hop groups Street Military and the South Park Coalition, and having worked with DJ Screw, he continues to showcase his skills as a solo artist.",
 };
 
 export const affiliations = [

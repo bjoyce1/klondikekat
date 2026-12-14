@@ -17,12 +17,12 @@ export const Route = createFileRoute("/shop/$handle")({
     if (!loaderData)
       return {
         meta: [
-          { title: "Product not found | Klondike Kat" },
+          { title: "Product not found | Klondike KAT" },
           { name: "robots", content: "noindex" },
         ],
       };
     const { product } = loaderData;
-    const title = `${product.title} — ${priceLabel(product)} | Klondike Kat`;
+    const title = `${product.title} — ${priceLabel(product)} | Klondike KAT`;
     return {
       meta: [
         { title },

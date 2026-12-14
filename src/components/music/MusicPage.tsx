@@ -6,7 +6,7 @@ import { streamingDestinations } from "@/lib/music-catalog";
 import { usePlayer } from "@/lib/player";
 import { formatPrice } from "@/lib/format";
 import { Arrow, ExternalArrow, PlayGlyph, Sticker, container, enter, reveal, useScrollProgress } from "@/components/kk/primitives";
-import { AlbumTrackList, CrateDig, ListeningStation, albumTracks, singleTracks } from "@/components/kk/music";
+import { CrateDig, ListeningStation, albumTracks, singleTracks } from "@/components/kk/music";
 import { crateItems } from "@/components/home/Home";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -87,7 +87,7 @@ function CoverWall() {
 
 function ReturnSingle() {
   const player = usePlayer();
-  const track = singleTracks.find((single) => single.title === "THE RETURN");
+  const track = singleTracks.find((single) => single.title === "The Return");
   if (!track?.audioUrl) return null;
   const active = player.isActive(track);
   const playing = active && (player.playing || player.pending);
@@ -96,12 +96,12 @@ function ReturnSingle() {
     <section aria-labelledby="return-title" className="booth border-t-2 border-red">
       <div className={cn(container, "grid items-center gap-8 py-16 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-12 md:py-20")}>
         <span className="jewel-case mx-auto w-full max-w-80">
-          <img src={track.image} alt="THE RETURN single artwork" loading="lazy" />
+          <img src={track.image} alt="The Return single artwork" loading="lazy" />
         </span>
         <div className="min-w-0">
-          <p className="display-wide text-xs text-gold">Klondike Kat · Single</p>
-          <h2 id="return-title" className="mt-3 text-6xl text-on-booth sm:text-7xl">THE RETURN</h2>
-          <ol aria-label="THE RETURN tracklist" className="mt-6 border-y border-on-booth/15">
+          <p className="display-wide text-xs text-gold">Klondike KAT · Single</p>
+          <h2 id="return-title" className="mt-3 text-6xl text-on-booth sm:text-7xl">The Return</h2>
+          <ol aria-label="The Return tracklist" className="mt-6 border-y border-on-booth/15">
             <li className="flex items-center gap-4 py-5">
               <span className="tabular text-sm text-on-booth-2">01</span>
               <span className="display min-w-0 flex-1 text-3xl text-on-booth">{track.title}</span>
@@ -111,7 +111,7 @@ function ReturnSingle() {
           <Button
             variant="ghost"
             onClick={() => player.toggle(track, singleTracks)}
-            aria-label={playing ? "Pause THE RETURN preview" : "Play THE RETURN preview"}
+            aria-label={playing ? "Pause The Return preview" : "Play The Return preview"}
             className="btn btn-red mt-6 min-h-14 h-auto whitespace-normal rounded-none px-6 text-base"
           >
             <PlayGlyph playing={playing} />
@@ -156,17 +156,17 @@ function Endcap() {
           </h2>
           <p {...reveal("up", 100)} className="mt-4 max-w-[52ch] text-lg text-ink-2">
             {hasTracks
-              ? "The new full-length, song by song. Press a row for its 60-second preview and keep browsing; it plays on."
+              ? `The new full-length: ${albumTracks.length} songs, credits, videos and merch on the album page. Every song previews in the station below.`
               : "The new full-length. The tracklist and audio land on this wall first, before anywhere else. Keep the station running in the meantime."}
           </p>
-          {hasTracks && (
-            <div {...reveal("up", 160)} className="mt-7 max-w-[46rem]">
-              <AlbumTrackList tracks={albumTracks} album={featuredAlbum.title} tone="gold" />
-            </div>
-          )}
-          <a {...reveal("up", 180)} href="#listen" className="btn btn-ink mt-7">
-            To the listening station <Arrow className="rotate-90" />
-          </a>
+          <div {...reveal("up", 180)} className="mt-7 flex flex-wrap gap-3">
+            <Link to="/mob-manuscript" className="btn btn-ink">
+              Open the album <Arrow />
+            </Link>
+            <a href="#listen" className="btn btn-line text-ink">
+              Every song, below <Arrow className="rotate-90" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

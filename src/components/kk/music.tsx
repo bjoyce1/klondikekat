@@ -17,7 +17,7 @@ export const singleTracks: Track[] = newSingles.map((s: NewSingle) => ({
 /** The featured album’s songs, in order, each on the album cover. A row plays once its audio is set. */
 export const albumTracks: Track[] = featuredAlbum.tracks.map((t) => ({
   title: t.title,
-  image: featuredAlbum.image,
+  image: t.image ?? featuredAlbum.image,
   audioUrl: t.audioUrl,
   credit: t.credit,
 }));

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { products, site, type Product } from "@/lib/site-data";
+import { featuredAlbum, products, site, type Product } from "@/lib/site-data";
 import { collectionProducts, collections, isOnSale, priceLabel, productContext, type ShopCategory } from "@/lib/shop-catalog";
 import { formatPrice } from "@/lib/format";
 import { Arrow, ExternalArrow, container, enter, reveal } from "@/components/kk/primitives";
@@ -12,7 +12,6 @@ const LABEL: Record<ShopCategory, string> = {
   All: "Everything",
   Albums: "Records",
   Merch: "Merch",
-  Tickets: "Tickets",
   Production: "Production",
 };
 
@@ -21,7 +20,6 @@ const LEAD: Record<ShopCategory, string> = {
   All: "signature-hoodie",
   Albums: "the-lyrical-lion-cd",
   Merch: "signature-hoodie",
-  Tickets: "concert-ticket",
   Production: "beats-for-days",
 };
 
@@ -68,6 +66,10 @@ export function ShopPage({
     return list;
   }, [category, sort]);
   const showFeatures = category === "All" && sort === "featured";
+  // In the 4-wide grid each big tile takes four cells. When the cells leave a two-cell gap,
+  // a wide album tile closes the last row instead of leaving it ragged.
+  const bigCount = showFeatures ? items.filter((p) => FEATURED.has(p.handle)).length : 0;
+  const albumTile = showFeatures && (items.length + bigCount * 3) % 4 === 2;
 
   return (
     <>
@@ -144,12 +146,40 @@ export function ShopPage({
                 </li>
               );
             })}
+            {albumTile && (
+              <li {...reveal("up", 140)} className="col-span-2">
+                <AlbumTile />
+              </li>
+            )}
           </ul>
         </div>
       </section>
 
       <HowItWorks />
     </>
+  );
+}
+
+/** The new album, closing out the full wall: the shop's way back to the music. */
+function AlbumTile() {
+  return (
+    <Link to="/mob-manuscript" className="group grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] overflow-hidden bg-ink text-on-booth shadow-[0_0_0_1px_rgb(14_13_11/0.1)] transition-shadow duration-500 hover:shadow-[var(--shadow-lift)]">
+      <span className="relative block overflow-hidden">
+        <img src={featuredAlbum.image} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-[900ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]" />
+      </span>
+      <span className="flex flex-col justify-between gap-6 p-5 sm:p-7">
+        <span>
+          <span className="display-wide block text-[0.6875rem] text-gold">The new album</span>
+          <span className="display mt-3 block text-[clamp(2rem,3.2vw,3.25rem)] leading-[0.86]">{featuredAlbum.title}</span>
+        </span>
+        <span className="display-wide flex items-center justify-between gap-3 text-[0.75rem]">
+          Hear all {featuredAlbum.tracks.length} songs
+          <span className="grid size-10 place-items-center bg-gold text-ink transition-transform duration-300 group-hover:translate-x-1">
+            <Arrow />
+          </span>
+        </span>
+      </span>
+    </Link>
   );
 }
 
@@ -179,7 +209,7 @@ function ShopHero({ onPick }: { onPick: (c: ShopCategory) => void }) {
             The shop
           </h1>
           <p {...enter("up", 120)} className="mt-5 max-w-[46ch] text-lg text-ink-2">
-            Official Klondike Kat goods. Records on CD, the signature hoodie, tees, caps, beat packs and show tickets, straight from Kat.
+            Official Klondike KAT goods. Records on CD, the signature hoodie, tees, caps and beat packs, straight from Kat.
           </p>
 
           {/* department index: hover previews, click filters */}
@@ -348,7 +378,7 @@ function HowItWorks() {
   const steps = [
     { n: "01", title: "Pick it here", body: "Browse the wall, check sizes and formats, and preview the music before you buy." },
     { n: "02", title: "Check out there", body: "Every buy button opens the official store at klondikekat.com in a new tab." },
-    { n: "03", title: "Straight from Kat", body: "Official Klondike Kat goods, sold by Kat's own store." },
+    { n: "03", title: "Straight from Kat", body: "Official Klondike KAT goods, sold by Kat's own store." },
   ];
   return (
     <section aria-labelledby="how-title" className="booth py-16 md:py-24">

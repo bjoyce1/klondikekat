@@ -4,13 +4,13 @@ import { BookingPage } from "@/components/pages/BookingPage";
 export const Route = createFileRoute("/booking")({
   head: () => ({
     meta: [
-      { title: "Booking, Beats, Mixing & Collabs | Klondike Kat" },
+      { title: "Booking, Beats, Mixing & Collabs | Klondike KAT" },
       {
         name: "description",
         content:
-          "Book Klondike Kat for shows, custom beat production from $200, mixing and mastering from $150, or a collaboration session from $200.",
+          "Book Klondike KAT for shows, custom beat production from $200, mixing and mastering from $150, or a collaboration session from $200.",
       },
-      { property: "og:title", content: "Booking, Beats, Mixing & Collabs | Klondike Kat" },
+      { property: "og:title", content: "Booking, Beats, Mixing & Collabs | Klondike KAT" },
       {
         property: "og:description",
         content: "Custom beats, mixing and mastering, collaboration sessions and live bookings.",

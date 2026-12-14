@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useRef } from "react";
 import lionsDen from "@/assets/lions-den-podcast.jpg.asset.json";
-import { pillars, transmissions } from "@/components/podcast/content";
+import { crew, pillars, transmissions } from "@/components/podcast/content";
 import { usePlayer, type Track } from "@/lib/player";
 import { Arrow, Eq, PlayGlyph, container, reveal, useScrollProgress } from "@/components/kk/primitives";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,7 @@ export function PodcastPage() {
   return (
     <>
       <Hero />
+      <Crew />
       <Pillars />
       <Transmissions />
       <Close />
@@ -70,6 +71,26 @@ function Hero() {
             </a>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Crew() {
+  return (
+    <section aria-labelledby="crew-title" className="booth py-16 md:py-20">
+      <div className={cn(container, "flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between")}>
+        <h2 id="crew-title" {...reveal("pin")} className="header-card shrink-0 bg-gold text-[clamp(2.5rem,5vw,4rem)] text-ink">
+          In the den
+        </h2>
+        <ul className="grid gap-px bg-on-booth/15 sm:grid-cols-3 lg:min-w-[40rem]">
+          {crew.map((m, i) => (
+            <li key={m.name} {...reveal("up", i * 100)} className="bg-booth px-6 py-5">
+              {m.role && <p className="display-wide text-xs text-gold">{m.role}</p>}
+              <p className={cn("display text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[0.95] text-on-booth", m.role && "mt-2")}>{m.name}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

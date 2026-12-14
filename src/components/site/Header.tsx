@@ -35,10 +35,10 @@ export function Header() {
           <Link
             to="/"
             className="tap-none group flex min-h-11 items-center gap-3"
-            aria-label="Klondike Kat, home"
+            aria-label="Klondike KAT, home"
           >
             <span className="display text-[2rem] leading-none text-gold transition-transform duration-300 ease-[var(--ease-out-expo)] group-hover:-rotate-2">
-              Klondike Kat
+              Klondike KAT
             </span>
             {active && (
               <span className="hidden items-center gap-2 text-red-on-booth sm:flex" title={`Now playing: ${active.title}`}>

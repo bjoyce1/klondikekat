@@ -7,16 +7,16 @@ export const Route = createFileRoute("/shop/")({
   search: { middlewares: [stripSearchParams({ category: "All" })] },
   head: () => ({
     meta: [
-      { title: "Shop — Music, Merch & Tickets | Klondike Kat" },
+      { title: "Shop — Music & Merch | Klondike KAT" },
       {
         name: "description",
         content:
-          "Buy Klondike Kat music, hoodies, tees, caps, beat packs, concert tickets and festival passes direct from the artist.",
+          "Buy Klondike KAT music on CD, hoodies, tees, caps and beat packs direct from the artist.",
       },
-      { property: "og:title", content: "Shop — Music, Merch & Tickets | Klondike Kat" },
+      { property: "og:title", content: "Shop — Music & Merch | Klondike KAT" },
       {
         property: "og:description",
-        content: "Official Klondike Kat store: singles, albums, merch, tickets and beat packs.",
+        content: "Official Klondike KAT store: albums on CD, merch and beat packs.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

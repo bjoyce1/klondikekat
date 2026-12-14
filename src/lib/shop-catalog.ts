@@ -18,17 +18,12 @@ export const collectionCopy: Record<
   Merch: {
     label: "THE WARDROBE",
     title: "WEAR THE NAME.",
-    note: "The signature hoodie, the Mob Manuscript tees and towels, and limited edition caps. Official Klondike Kat goods.",
-  },
-  Tickets: {
-    label: "THE LIVE COUNTER",
-    title: "TAKE IT LIVE.",
-    note: "Concert tickets and festival passes. Review event details in the official store before checkout.",
+    note: "The signature hoodie, the Mob Manuscript tees and towels, and limited edition caps. Official Klondike KAT goods.",
   },
   Production: {
     label: "THE STUDIO",
     title: "FROM THE BOOTH.",
-    note: "The production side of Klondike Kat. Explore the beat catalog.",
+    note: "The production side of Klondike KAT. Explore the beat catalog.",
   },
 };
 export function parseShopSearch(search: Record<string, unknown>): { category?: ShopCategory } {

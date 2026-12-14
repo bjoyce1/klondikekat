@@ -75,14 +75,14 @@ function Hero() {
         <figure {...enter("drop")} className="relative h-full overflow-hidden bg-booth shadow-[var(--shadow-lift)]">
           <motion.img
             src={heroLowrider.url}
-            alt="Klondike Kat leaning on a blue Cadillac at sunset on the Houston waterfront"
+            alt="Klondike KAT leaning on a blue Cadillac at sunset on the Houston waterfront"
             width={1920}
             height={1111}
             fetchPriority="high"
             style={{ y: posterY, scale: posterScale }}
             className="aspect-[16/10] w-full object-cover object-[55%_0%] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:object-[50%_22%]"
           />
-          <figcaption className="sr-only">Promo poster: Klondike Kat</figcaption>
+          <figcaption className="sr-only">Promo poster: Klondike KAT</figcaption>
         </figure>
         <span className="pin top-1 left-2 sm:top-3 sm:left-6 lg:-top-1.5 lg:-left-1.5" />
         <span className="pin top-1 right-2 sm:top-3 sm:right-6 lg:-top-1.5 lg:-right-1.5" />
@@ -122,7 +122,7 @@ function Hero() {
           </div>
           <div className="flex min-w-0 flex-col justify-center max-sm:contents">
             <h1 id="home-title" className="self-center text-[2.6rem] text-ink sm:text-[clamp(3.5rem,7.4vw,7.25rem)]">
-              <span className="sr-only">Klondike Kat: </span>
+              <span className="sr-only">Klondike KAT: </span>
               Mob Manuscript
             </h1>
             <p className="max-w-[34ch] text-ink-2 max-sm:col-span-2 sm:mt-3">
@@ -139,8 +139,8 @@ function Hero() {
                 <PlayGlyph playing={returnPlaying} />
                 {returnPlaying ? "Pause The Return" : "Play The Return"}
               </button>
-              <Link to="/music" className="btn btn-line min-h-13 px-5 text-ink">
-                Browse the wall <Arrow />
+              <Link to="/mob-manuscript" className="btn btn-line min-h-13 px-5 text-ink">
+                The album page <Arrow />
               </Link>
             </div>
           </div>
@@ -202,12 +202,12 @@ function LinerNotes() {
             Thirty years in South Park
           </h2>
           <p {...reveal("up", 120)} className="mt-6 max-w-[58ch] text-lg text-ink-2">
-            Lyricist, producer and singer. Klondike Kat debuted in 1993 with The Lyrical Lion, joined the South Park Coalition in 1992, ran with the Killa Klan and Street Military, and worked with DJ Screw. He never stopped recording.
+            Lyricist, producer and singer. Klondike KAT joined the South Park Coalition in 1992, debuted in 1993 with the Hustler EP, ran with the Killa Klan and Street Military, and worked with DJ Screw. He never stopped recording.
           </p>
           <dl {...reveal("up", 220)} className="mt-10 grid max-w-xl grid-cols-3 gap-6 border-t-2 border-ink pt-6">
             {[
               ["1992", "Joined the S.P.C."],
-              ["1993", "The Lyrical Lion"],
+              ["1993", "Hustler EP"],
               ["1997", "Mobbin' Muzik Melodies"],
             ].map(([y, label]) => (
               <div key={y}>
@@ -221,7 +221,7 @@ function LinerNotes() {
           </Link>
         </div>
         <motion.figure style={{ y: photoY }} className="relative mx-auto w-full max-w-md rotate-[1.5deg] bg-paper p-3 pb-12 shadow-[var(--shadow-lift)]">
-          <img src={katAlt.url} alt="Klondike Kat in a red hat and bow tie beside a classic car" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+          <img src={katAlt.url} alt="Klondike KAT in a red hat and bow tie beside a classic car" loading="lazy" className="aspect-[4/5] w-full object-cover" />
           <figcaption className="hand absolute right-4 bottom-3 left-4 text-xl text-ink">Kat, H-Town</figcaption>
           <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-[-4deg]" />
         </motion.figure>
@@ -303,11 +303,11 @@ function BulletinBoard() {
           <li {...reveal("pin", 240)} className="rotate-[-0.8deg]">
             <Flyer to="/events" pin className="bg-red text-white">
               <span className="flex aspect-[3/4] flex-col justify-between p-5">
-                <span className="display text-[4.5rem] leading-[0.82]">Klondike Kat live</span>
-                <span className="text-sm leading-snug">Registration is open. Date and venue are posted on the event page.</span>
+                <span className="display text-[4.5rem] leading-[0.82]">Klondike KAT live</span>
+                <span className="text-sm leading-snug">No public dates posted yet. The next show goes up on the board first.</span>
               </span>
               <span className="display-wide flex items-center justify-between border-t-2 border-white/40 px-5 py-4 text-sm">
-                Get on the list <Arrow />
+                See the board <Arrow />
               </span>
             </Flyer>
           </li>

@@ -1,12 +1,13 @@
 import { Link } from "@tanstack/react-router";
-import { events, products } from "@/lib/site-data";
+import { SHOW_TICKETS, events, products, socials } from "@/lib/site-data";
 import { formatPrice } from "@/lib/format";
 import { Arrow, ExternalArrow, container, enter, reveal } from "@/components/kk/primitives";
 import { cn } from "@/lib/utils";
 
 export function EventsPage() {
   const show = events[0]!;
-  const tickets = products.filter((p) => p.category === "Tickets");
+  const tickets = SHOW_TICKETS ? products.filter((p) => p.category === "Tickets") : [];
+  const instagram = socials.find((s) => s.label === "Instagram");
   return (
     <>
       <section aria-labelledby="shows-title" className="pegboard relative overflow-hidden">
@@ -16,15 +17,23 @@ export function EventsPage() {
               Shows
             </h1>
             <p className="mt-8 max-w-[44ch] text-lg text-ink-2">
-              Where to catch the Lyrical Lion live. One show is posted on the board right now; registration runs through the official event page.
+              Where to catch the Lyrical Lion live. No public dates are posted right now. The next show goes up here first, with the date, the venue and the price.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={show.url} target="_blank" rel="noopener noreferrer" className="btn btn-red min-h-14 px-6 text-base">
-                Register for the show <ExternalArrow />
-              </a>
-              <Link to="/booking" className="btn btn-line min-h-14 text-ink">
-                Book Kat for yours <Arrow />
-              </Link>
+              {SHOW_TICKETS ? (
+                <a href={show.url} target="_blank" rel="noopener noreferrer" className="btn btn-red min-h-14 px-6 text-base">
+                  Register for the show <ExternalArrow />
+                </a>
+              ) : (
+                <Link to="/booking" className="btn btn-red min-h-14 px-6 text-base">
+                  Book Kat for your event <Arrow />
+                </Link>
+              )}
+              {instagram && (
+                <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="btn btn-line min-h-14 text-ink">
+                  Show news on Instagram <ExternalArrow />
+                </a>
+              )}
             </div>
           </div>
 
@@ -34,11 +43,11 @@ export function EventsPage() {
             <span className="tape -top-3 right-8 rotate-[7deg]" />
             <article className="@container bg-red p-7 text-white shadow-[var(--shadow-lift)] sm:p-9">
               <h2 className="text-[22cqi] leading-[0.78]">Live in concert</h2>
-              <p className="mt-6 text-lg">{show.detail}</p>
+              <p className="mt-6 text-lg">{SHOW_TICKETS ? show.detail : "The next date is being set. Watch this board, or follow Kat for the announcement."}</p>
               <div className="mt-8 grid grid-cols-2 border-t-2 border-white/50 pt-4">
                 <div>
                   <p className="display-wide text-xs opacity-80">Date</p>
-                  <p className="display text-3xl">On the page</p>
+                  <p className="display text-3xl">{SHOW_TICKETS ? "On the page" : "To be announced"}</p>
                 </div>
                 <div>
                   <p className="display-wide text-xs opacity-80">Venue</p>
@@ -50,6 +59,7 @@ export function EventsPage() {
         </div>
       </section>
 
+      {tickets.length > 0 && (
       <section aria-labelledby="tix-title" className="booth py-20 md:py-28">
         <div className={container}>
           <h2 id="tix-title" {...reveal("pin")} className="header-card bg-gold text-[clamp(2.75rem,6vw,5rem)] text-ink">
@@ -86,6 +96,7 @@ export function EventsPage() {
           </p>
         </div>
       </section>
+      )}
     </>
   );
 }

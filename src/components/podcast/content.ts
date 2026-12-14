@@ -39,3 +39,10 @@ export const transmissions = [
     copy: "Independent game, hard-earned perspective and horsepower culture.",
   },
 ] as const;
+
+/** Who is in the den. Roles are added as they are confirmed. */
+export const crew: { name: string; role?: string }[] = [
+  { name: "Klondike KAT", role: "Host" },
+  { name: "DJ J Chill" },
+  { name: "Nikolai Vocals" },
+];

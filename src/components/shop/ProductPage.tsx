@@ -18,7 +18,7 @@ function Crumbs({ title, category }: { title: string; category: Product["categor
         </li>
         <li aria-hidden="true">/</li>
         <li>
-          <Link to="/shop" search={{ category: category === "Singles" ? "All" : category }} className="link-draw hover:text-ink">
+          <Link to="/shop" search={{ category: category === "Singles" || category === "Tickets" ? "All" : category }} className="link-draw hover:text-ink">
             {category === "Albums" ? "Records" : category}
           </Link>
         </li>

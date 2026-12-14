@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { motion, useReducedMotion, useTransform } from "motion/react";
 import { useRef } from "react";
-import { site } from "@/lib/site-data";
+import { site, socials } from "@/lib/site-data";
 import { streamingDestinations } from "@/lib/music-catalog";
 import { ExternalArrow, useScrollProgress } from "@/components/kk/primitives";
 import { NAV } from "./Header";
@@ -26,6 +26,15 @@ export function Footer() {
           >
             {site.bookingEmail}
           </a>
+          <ul aria-label="Follow Klondike KAT" className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            {socials.map((s) => (
+              <li key={s.label}>
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-on-booth hover:text-gold">
+                  {s.label} <span className="text-on-booth-2">{s.handle}</span> <ExternalArrow className="size-3.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <nav aria-label="Footer">
           <p className="display-wide text-xs text-on-booth-2">The shop</p>
@@ -68,12 +77,12 @@ export function Footer() {
           style={{ y }}
           className="display text-center text-[19.5vw] leading-[0.78] whitespace-nowrap text-gold"
         >
-          Klondike Kat
+          Klondike KAT
         </motion.p>
       </div>
       <div className="relative border-t border-on-booth/15">
         <p className="mx-auto max-w-[90rem] px-4 py-4 text-xs text-on-booth-2 sm:px-8 lg:px-12">
-          &copy; {new Date().getFullYear()} Klondike Kat. All rights reserved.
+          &copy; {new Date().getFullYear()} Klondike KAT. All rights reserved.
         </p>
       </div>
     </footer>

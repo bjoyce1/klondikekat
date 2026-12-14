@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BioRouteImport } from './routes/bio'
 import { Route as BookingRouteImport } from './routes/booking'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as MobManuscriptRouteImport } from './routes/mob-manuscript'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as ShopRouteImport } from './routes/shop'
@@ -38,6 +39,11 @@ const BookingRoute = BookingRouteImport.update({
 const EventsRoute = EventsRouteImport.update({
   id: '/events',
   path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MobManuscriptRoute = MobManuscriptRouteImport.update({
+  id: '/mob-manuscript',
+  path: '/mob-manuscript',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MusicRoute = MusicRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/bio': typeof BioRoute
   '/booking': typeof BookingRoute
   '/events': typeof EventsRoute
+  '/mob-manuscript': typeof MobManuscriptRoute
   '/music': typeof MusicRoute
   '/podcast': typeof PodcastRoute
   '/shop': typeof ShopRouteWithChildren
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/bio': typeof BioRoute
   '/booking': typeof BookingRoute
   '/events': typeof EventsRoute
+  '/mob-manuscript': typeof MobManuscriptRoute
   '/music': typeof MusicRoute
   '/podcast': typeof PodcastRoute
   '/videos': typeof VideosRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   '/bio': typeof BioRoute
   '/booking': typeof BookingRoute
   '/events': typeof EventsRoute
+  '/mob-manuscript': typeof MobManuscriptRoute
   '/music': typeof MusicRoute
   '/podcast': typeof PodcastRoute
   '/shop': typeof ShopRouteWithChildren
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/bio'
     | '/booking'
     | '/events'
+    | '/mob-manuscript'
     | '/music'
     | '/podcast'
     | '/shop'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
     | '/bio'
     | '/booking'
     | '/events'
+    | '/mob-manuscript'
     | '/music'
     | '/podcast'
     | '/videos'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '/bio'
     | '/booking'
     | '/events'
+    | '/mob-manuscript'
     | '/music'
     | '/podcast'
     | '/shop'
@@ -150,6 +162,7 @@ export interface RootRouteChildren {
   BioRoute: typeof BioRoute
   BookingRoute: typeof BookingRoute
   EventsRoute: typeof EventsRoute
+  MobManuscriptRoute: typeof MobManuscriptRoute
   MusicRoute: typeof MusicRoute
   PodcastRoute: typeof PodcastRoute
   ShopRoute: typeof ShopRouteWithChildren
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       path: '/events'
       fullPath: '/events'
       preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mob-manuscript': {
+      id: '/mob-manuscript'
+      path: '/mob-manuscript'
+      fullPath: '/mob-manuscript'
+      preLoaderRoute: typeof MobManuscriptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/music': {
@@ -248,6 +268,7 @@ const rootRouteChildren: RootRouteChildren = {
   BioRoute: BioRoute,
   BookingRoute: BookingRoute,
   EventsRoute: EventsRoute,
+  MobManuscriptRoute: MobManuscriptRoute,
   MusicRoute: MusicRoute,
   PodcastRoute: PodcastRoute,
   ShopRoute: ShopRouteWithChildren,

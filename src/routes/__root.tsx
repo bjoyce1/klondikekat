@@ -72,14 +72,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Klondike Kat — The Lyrical Lion" },
+      { title: "Klondike KAT — The Lyrical Lion" },
       {
         name: "description",
         content:
-          "Official site of Klondike Kat, Houston underground rap pioneer and South Park Coalition member. Music, videos, merch, shows and booking.",
+          "Official site of Klondike KAT, Houston underground rap pioneer and South Park Coalition member. Music, videos, merch, shows and booking.",
       },
-      { name: "author", content: "Klondike Kat" },
-      { property: "og:site_name", content: "Klondike Kat" },
+      { name: "author", content: "Klondike KAT" },
+      { property: "og:site_name", content: "Klondike KAT" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0e0d0b" },

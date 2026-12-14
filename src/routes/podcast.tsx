@@ -6,16 +6,16 @@ const PAGE_URL = "https://klondikekat.lovable.app/podcast";
 export const Route = createFileRoute("/podcast")({
   head: () => ({
     meta: [
-      { title: "The Lion’s Den Podcast | Klondike Kat" },
+      { title: "The Lion’s Den Podcast | Klondike KAT" },
       {
         name: "description",
         content:
-          "Enter The Lion’s Den Podcast with Klondike Kat for music, wisdom, Houston stories and horsepower culture.",
+          "Enter The Lion’s Den Podcast with Klondike KAT for music, wisdom, Houston stories and horsepower culture.",
       },
-      { property: "og:title", content: "The Lion’s Den Podcast | Klondike Kat" },
+      { property: "og:title", content: "The Lion’s Den Podcast | Klondike KAT" },
       {
         property: "og:description",
-        content: "Music. Wisdom. Horsepower. A new podcast from Klondike Kat.",
+        content: "Music. Wisdom. Horsepower. A new podcast from Klondike KAT.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: PAGE_URL },
@@ -31,9 +31,9 @@ export const Route = createFileRoute("/podcast")({
           "@context": "https://schema.org",
           "@type": "PodcastSeries",
           name: "The Lion’s Den Podcast",
-          description: "Music, wisdom and horsepower with Klondike Kat.",
+          description: "Music, wisdom and horsepower with Klondike KAT.",
           url: PAGE_URL,
-          author: { "@type": "Person", name: "Klondike Kat" },
+          author: { "@type": "Person", name: "Klondike KAT" },
         }),
       },
     ],

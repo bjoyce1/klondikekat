@@ -7,13 +7,13 @@ const PAGE_URL = "https://klondikekat.lovable.app/";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Klondike Kat — The Lyrical Lion | Houston Rap Legend" },
+      { title: "Klondike KAT — The Lyrical Lion | Houston Rap Legend" },
       {
         name: "description",
         content:
-          "Official home of Klondike Kat, the Lyrical Lion out of South Park, Houston. New album Mob Manuscript, the full catalog, merch, shows and booking.",
+          "Official home of Klondike KAT, the Lyrical Lion out of South Park, Houston. New album Mob Manuscript, the full catalog, merch, shows and booking.",
       },
-      { property: "og:title", content: "Klondike Kat — The Lyrical Lion" },
+      { property: "og:title", content: "Klondike KAT — The Lyrical Lion" },
       {
         property: "og:description",
         content:
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "MusicGroup",
-          name: "Klondike Kat",
+          name: "Klondike KAT",
           alternateName: "The Lyrical Lion",
           genre: ["Hip Hop", "Southern Rap", "Underground Rap"],
           foundingLocation: "South Park, Houston, TX",

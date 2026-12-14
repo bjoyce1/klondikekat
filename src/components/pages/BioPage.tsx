@@ -11,13 +11,17 @@ const guests = [
   "Ganksta NIP", "Ice Lord", "PSK-13", "A.C. Chill", "Blunt", "Jam", "Big 20", "Felony",
 ];
 
+/** The confirmed run, in order. The last entry is the current album and links to its page. */
 const timeline = [
   { year: "1992", what: "Joins the South Park Coalition" },
-  { year: "1993", what: "The Lyrical Lion EP, home of “Murder Script”" },
+  { year: "1993", what: "Hustler EP" },
   { year: "1997", what: "Mobbin' Muzik Melodies on Beatbox Records" },
-  { year: "Then", what: "Biography Of A Made Man" },
+  { year: "1999", what: "Biography Of A Made Man" },
+  { year: "2004", what: "Eating Off the Streets Vol. 1" },
+  { year: "2005", what: "Eating Off the Streets Vol. 2" },
+  { year: "2008", what: "Grand Theft Hustlin' / Vol. 3" },
   { year: "Then", what: "The Diamond Dre project" },
-  { year: "Next", what: `${featuredAlbum.title}, the new album` },
+  { year: featuredAlbum.year, what: `${featuredAlbum.title}, the new album` },
 ];
 
 export function BioPage() {
@@ -63,7 +67,7 @@ function Booklet() {
           <motion.div style={{ rotateY: open }} className="relative origin-left [backface-visibility:hidden] [transform-style:preserve-3d]">
             <img
               src={heroPortrait.url}
-              alt="The Lyrical Lion cover: Klondike Kat on stage with a microphone"
+              alt="Klondike KAT on stage with a microphone"
               className="aspect-[5/6] w-full object-cover shadow-[var(--shadow-lift)]"
             />
             <motion.span style={{ opacity: shade }} className="absolute inset-0 bg-black" />
@@ -97,11 +101,11 @@ function Notes() {
         </div>
         <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
           <figure {...reveal("pin")} className="rotate-[2deg] bg-wall p-3 pb-10 shadow-[var(--shadow-lift)]">
-            <img src={images.studioSession} alt="Klondike Kat in the studio" loading="lazy" className="aspect-[4/3] w-full object-cover" />
+            <img src={images.studioSession} alt="Klondike KAT in the studio" loading="lazy" className="aspect-[4/3] w-full object-cover" />
             <figcaption className="hand mt-2 text-lg">In the studio</figcaption>
           </figure>
           <figure {...reveal("pin", 120)} className="rotate-[-2deg] bg-wall p-3 pb-10 shadow-[var(--shadow-lift)]">
-            <img src={images.katAlt} alt="Klondike Kat in a red hat beside a classic car" loading="lazy" className="aspect-[4/5] w-full object-cover" />
+            <img src={images.katAlt} alt="Klondike KAT in a red hat beside a classic car" loading="lazy" className="aspect-[4/5] w-full object-cover" />
             <figcaption className="hand mt-2 text-lg">Sunday best</figcaption>
           </figure>
         </aside>
@@ -118,12 +122,21 @@ function Timeline() {
           The run
         </h2>
         <ol className="mt-14 grid gap-px bg-on-booth/15 sm:grid-cols-2 lg:grid-cols-3">
-          {timeline.map((t, i) => (
-            <li key={t.what} {...reveal("up", (i % 3) * 100)} className="bg-booth p-6 pt-8">
-              <p className={cn("display text-[clamp(4rem,7vw,6rem)]", t.year === "Next" ? "text-red" : "text-gold")}>{t.year}</p>
-              <p className="mt-3 text-on-booth">{t.what}</p>
-            </li>
-          ))}
+          {timeline.map((t, i) => {
+            const latest = i === timeline.length - 1;
+            return (
+              <li key={t.what} {...reveal("up", (i % 3) * 100)} className="bg-booth p-6 pt-8">
+                <p className={cn("display text-[clamp(4rem,7vw,6rem)]", latest ? "text-red-on-booth" : "text-gold")}>{t.year}</p>
+                {latest ? (
+                  <Link to="/mob-manuscript" className="mt-3 inline-flex items-center gap-2 text-on-booth underline decoration-gold decoration-2 underline-offset-4 hover:text-gold">
+                    {t.what} <Arrow className="size-3.5" />
+                  </Link>
+                ) : (
+                  <p className="mt-3 text-on-booth">{t.what}</p>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

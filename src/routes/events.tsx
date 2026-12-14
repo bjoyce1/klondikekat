@@ -4,16 +4,16 @@ import { EventsPage } from "@/components/pages/EventsPage";
 export const Route = createFileRoute("/events")({
   head: () => ({
     meta: [
-      { title: "Live Shows & Tickets | Klondike Kat" },
+      { title: "Live Shows | Klondike KAT" },
       {
         name: "description",
         content:
-          "Upcoming Klondike Kat live shows and festival appearances. Grab concert tickets and festival passes direct.",
+          "Klondike KAT live shows and appearances. New dates are posted here first, and you can book Kat for your event.",
       },
-      { property: "og:title", content: "Live Shows & Tickets | Klondike Kat" },
+      { property: "og:title", content: "Live Shows | Klondike KAT" },
       {
         property: "og:description",
-        content: "Catch the Lyrical Lion live. Tickets and festival passes available now.",
+        content: "Catch the Lyrical Lion live. New dates are posted here first; book Kat for your event.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
